@@ -448,6 +448,14 @@ footer b{color:#fff;display:block;margin-bottom:8px}
 footer a{text-decoration:none;display:block;padding:3px 0}
 footer a:hover{color:#fff}
 .copy{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;padding-top:16px;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.partner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.partner p{margin:0;color:#e3f1e9;font-size:14px}
+.gb{display:inline-flex!important;align-items:center;gap:12px;padding:8px 16px 8px 10px!important;border-radius:999px;background:#f3eee3;color:#1f1a14!important;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s;min-height:48px}
+.gb:hover,.gb:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.32);color:#1f1a14!important}
+.gb:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.gb small{display:block;font-size:11px;font-weight:700;color:#6b4a2e;letter-spacing:.02em;line-height:1.2}
+.gb b{display:block;margin:0!important;color:#1f1a14!important;font:700 19px/1.1 Georgia,"Times New Roman",serif}
+.gb i{font-style:normal;font-size:12px;color:#a8431f;font-weight:700;margin-left:4px;white-space:nowrap}
 .fab{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
 @media(max-width:700px){.fgrid2{grid-template-columns:1fr 1fr}.fgrid2>div:first-child{grid-column:1/-1}}
 </style>
@@ -458,6 +466,13 @@ footer a:hover{color:#fff}
    <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
    <div><b>Employers</b><a href="#post-job" data-go="post">Post a job</a><a href="#employer-desk" data-go="desk">Employer desk</a><a href="#pricing" data-go="pricing">Pricing & payment</a></div>
    <div><b>Categories</b><div id="ftCats"></div></div>
+  </div>
+  <div class="partner">
+   <p>Built and run with applied AI by our technology partner.</p>
+   <a class="gb" href="https://www.guulba.com" target="_blank" rel="noopener" aria-label="Technology partner: Guulba, www.guulba.com">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="#c2562b" stroke-width="5"/><circle cx="15" cy="15" r="3" fill="#c2562b"/></svg>
+    <span><small>Technology partner</small><b>Guulba</b></span><i>www.guulba.com ↗</i>
+   </a>
   </div>
   <div class="copy"><span>© <span id="yr"></span> JobBillboard.org</span><span>Payments: bKash · Nagad · Rocket · The City Bank</span></div>
  </div>
