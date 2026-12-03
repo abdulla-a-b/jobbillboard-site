@@ -7,6 +7,7 @@
 <meta name="description" content="JobBillboard.org — find jobs in Bangladesh and apply on WhatsApp or email. Employers post a job in 3 minutes, pay by bKash, Nagad, Rocket or bank, and get an applicant database for every post.">
 <meta property="og:title" content="JobBillboard — Find work. Post jobs. Hire on WhatsApp.">
 <meta property="og:description" content="Jobs across Bangladesh. Apply on WhatsApp or email. Job seekers never pay.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2314935e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a4f33%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20rx%3D%2211%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M31.5%202.8l1.1%203.1%203.1%201.1-3.1%201.1-1.1%203.1-1.1-3.1-3.1-1.1%203.1-1.1z%22%20fill%3D%22%23ffd23f%22/%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%2228%22%20height%3D%2217%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2218.4%22%20y%3D%2227%22%20width%3D%223.2%22%20height%3D%227.5%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2216%22%20width%3D%2214%22%20height%3D%228.5%22%20rx%3D%222%22%20fill%3D%22%23ffd23f%22/%3E%3Cpath%20d%3D%22M17.2%2016v-1.6a1.4%201.4%200%200%201%201.4-1.4h2.8a1.4%201.4%200%200%201%201.4%201.4V16%22%20fill%3D%22none%22%20stroke%3D%22%230b5d3b%22%20stroke-width%3D%221.6%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2219.4%22%20width%3D%2214%22%20height%3D%221.4%22%20fill%3D%22%230b5d3b%22%20opacity%3D%22.85%22/%3E%3Crect%20x%3D%2218.8%22%20y%3D%2218.8%22%20width%3D%222.4%22%20height%3D%222.6%22%20rx%3D%22.6%22%20fill%3D%22%230b5d3b%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -52,7 +53,8 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .nav{display:flex;align-items:center;gap:14px;min-height:66px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:21px;letter-spacing:-.01em}
 .logo svg{flex:none}
-.logo span em{font-style:normal;color:var(--r)}
+.logo span em{font-style:normal;color:var(--g2)}
+:root[data-theme=dark] .logo span em{color:#5fd39a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo span em{color:#5fd39a}}
 .links{display:flex;gap:4px;margin-left:auto;align-items:center}
 .links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
 .links a:hover,.links a.on{background:var(--gd)}
@@ -64,7 +66,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 <header>
  <div class="wrap nav">
   <a class="logo" href="#" data-go="home" aria-label="JobBillboard home">
-   <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="2" y="3" width="34" height="22" rx="4" fill="#0b5d3b"/><rect x="5" y="6" width="28" height="16" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="19" cy="14" r="4.2" fill="#e8323f"/><rect x="9" y="25" width="3" height="11" fill="#5b665f"/><rect x="26" y="25" width="3" height="11" fill="#5b665f"/></svg>
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14935e"/><stop offset="1" stop-color="#0a4f33"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M31.5 2.8l1.1 3.1 3.1 1.1-3.1 1.1-1.1 3.1-1.1-3.1-3.1-1.1 3.1-1.1z" fill="#ffd23f"/><rect x="6" y="10" width="28" height="17" rx="3.5" fill="#fff"/><rect x="18.4" y="27" width="3.2" height="7.5" rx="1" fill="#fff"/><rect x="13" y="16" width="14" height="8.5" rx="2" fill="#ffd23f"/><path d="M17.2 16v-1.6a1.4 1.4 0 0 1 1.4-1.4h2.8a1.4 1.4 0 0 1 1.4 1.4V16" fill="none" stroke="#0b5d3b" stroke-width="1.6"/><rect x="13" y="19.4" width="14" height="1.4" fill="#0b5d3b" opacity=".85"/><rect x="18.8" y="18.8" width="2.4" height="2.6" rx=".6" fill="#0b5d3b"/></svg>
    <span>Job<em>Billboard</em></span>
   </a>
   <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
