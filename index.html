@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JobBillboard · Jobs in Bangladesh</title>
-<meta name="description" content="JobBillboard.org — find jobs in Bangladesh and apply on WhatsApp or email. Employers post a job in 3 minutes, pay by bKash, Nagad, Rocket or bank, and get an applicant database for every post.">
+<meta name="description" content="JobBillboard.org — find jobs in Bangladesh and apply on WhatsApp or email. Employers post a job in 3 minutes and get an applicant database for every post.">
 <meta property="og:title" content="JobBillboard — Find work. Post jobs. Hire on WhatsApp.">
 <meta property="og:description" content="Jobs across Bangladesh. Apply on WhatsApp or email. Job seekers never pay.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2314935e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a4f33%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20rx%3D%2211%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M31.5%202.8l1.1%203.1%203.1%201.1-3.1%201.1-1.1%203.1-1.1-3.1-3.1-1.1%203.1-1.1z%22%20fill%3D%22%23ffd23f%22/%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%2228%22%20height%3D%2217%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2218.4%22%20y%3D%2227%22%20width%3D%223.2%22%20height%3D%227.5%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2216%22%20width%3D%2214%22%20height%3D%228.5%22%20rx%3D%222%22%20fill%3D%22%23ffd23f%22/%3E%3Cpath%20d%3D%22M17.2%2016v-1.6a1.4%201.4%200%200%201%201.4-1.4h2.8a1.4%201.4%200%200%201%201.4%201.4V16%22%20fill%3D%22none%22%20stroke%3D%22%230b5d3b%22%20stroke-width%3D%221.6%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2219.4%22%20width%3D%2214%22%20height%3D%221.4%22%20fill%3D%22%230b5d3b%22%20opacity%3D%22.85%22/%3E%3Crect%20x%3D%2218.8%22%20y%3D%2218.8%22%20width%3D%222.4%22%20height%3D%222.6%22%20rx%3D%22.6%22%20fill%3D%22%230b5d3b%22/%3E%3C/svg%3E">
@@ -58,11 +58,12 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .links{display:flex;gap:4px;margin-left:auto;align-items:center}
 .links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
 .links a:hover,.links a.on{background:var(--gd)}
+.links a.b-r,.links a.b-r.on,.links a.b-r:hover{background:var(--r);color:#fff}.links a.b-r:hover{background:#c92330}
 .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--r);color:#fff;font-size:12px;margin-left:4px}
 .menu{display:none;margin-left:auto;background:none;border:1.5px solid var(--ln);border-radius:10px;width:46px;height:46px;cursor:pointer}
 @media(max-width:900px){.links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 16px 16px;border-bottom:1px solid var(--ln)}.links.open{display:flex}.menu{display:block}}
 </style>
-<div class="top">Job seekers <b>never pay</b> · Employers pay by <b>bKash · Nagad · Rocket · Bank transfer</b> · Apply on WhatsApp or email</div>
+<div class="top">Job seekers <b>never pay</b> · Apply on <b>WhatsApp</b> or <b>email</b> · Employers: post a job in 3 minutes</div>
 <header>
  <div class="wrap nav">
   <a class="logo" href="#" data-go="home" aria-label="JobBillboard home">
@@ -74,7 +75,6 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
    <a href="#" data-go="home">Find jobs</a>
    <a href="#saved-jobs" data-go="saved">Saved<span class="cnt" id="savedCnt">0</span></a>
    <a href="#employer-desk" data-go="desk">Employer desk</a>
-   <a href="#pricing" data-go="pricing">Pricing</a>
    <a class="btn b-r" href="#post-job" data-go="post" style="color:#fff">Post a job</a>
   </nav>
  </div>
@@ -133,7 +133,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
     <button class="btn b-r" type="submit">Search jobs</button>
    </form>
    <div class="chips" id="heroChips"></div>
-   <div class="hcta"><a class="btn b-wa" href="#post-job" data-go="post">Hiring? Post a job in 3 minutes</a><span>from ৳<span id="fromPrice">499</span> · pay by bKash</span></div>
+   <div class="hcta"><a class="btn b-wa" href="#post-job" data-go="post">Hiring? Post a job in 3 minutes</a><span>Employer area · applicants always apply free</span></div>
   </div>
   <div class="bb" aria-label="Featured jobs billboard">
    <div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -242,7 +242,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
    </ol></div>
    <div class="lane e"><h3>For employers</h3><ol class="steps">
     <li><div><b>Post a job in 3 steps</b><span class="mut">Company, WhatsApp number, company email and job details — with a live preview.</span></div></li>
-    <li><div><b>Pay by bKash, Nagad, Rocket or bank</b><span class="mut">Add your Transaction ID. We verify and publish, usually within a few working hours.</span></div></li>
+    <li><div><b>Choose a plan in the employer area</b><span class="mut">Plans and payment details are shown to employers only. We verify and publish, usually within a few working hours.</span></div></li>
     <li><div><b>Get a database for each job</b><span class="mut">Paste applications into the Employer desk. Shortlist, add notes and export to Excel.</span></div></li>
    </ol></div>
   </div>
@@ -258,33 +258,6 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .panel{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:clamp(18px,3vw,28px)}
 </style>
 
-<!-- PRICING + PAYMENT -->
-<style>
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-.plan{position:relative;background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left}
-.plan.pick{border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 25%,transparent)}
-.plan .pop{position:absolute;top:-12px;right:16px;background:var(--r);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:6px}
-.plan h3{font-size:20px;font-weight:900}
-.plan .pr{font-size:34px;font-weight:900;line-height:1}
-.plan .pr small{font-size:15px;color:var(--mut);font-weight:600}
-.plan ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px;display:grid;gap:4px}
-.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
-.pc{border-radius:14px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:132px}
-.pc b{font-size:18px}.pc .num{font-size:19px;font-weight:900;letter-spacing:.02em;overflow-wrap:anywhere}
-.pc .cp{margin-top:auto;align-self:flex-start;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;min-height:38px}
-.p-bk{background:#d1145a}.p-ng{background:#ec6a1c}.p-rk{background:#7b2d8e}.p-bank{background:#1b3f8f}
-@media(max-width:820px){.plans{grid-template-columns:1fr}}
-</style>
-<section class="band" id="pricing">
- <div class="wrap">
-  <h2>Job post pricing</h2>
-  <p class="mut">One payment per job post. Applications are unlimited and go straight to you. Job seekers never pay.</p>
-  <div class="plans" id="planCards"></div>
-  <h3 style="font-size:22px;font-weight:900;margin-top:40px">How to pay</h3>
-  <p class="mut sm">Send money, then put the Transaction ID in the job post form. Use your company name as the reference.</p>
-  <div class="pays" id="payCards"></div>
- </div>
-</section>
 
 <!-- POST A JOB -->
 <section class="view" id="viewPost">
@@ -311,6 +284,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
  </style>
  <div class="vhead"><div class="wrap"><h1>Post a job</h1><p>Three short steps. Applicants contact you directly on your WhatsApp and company email. We publish after checking your payment.</p></div></div>
  <div class="wrap band" style="padding-top:0">
+  <div class="empbar"><span>Employer: <b class="empName"></b></span><span><a href="#employer-plans" data-go="pricing">Plans & payment</a> · <button type="button" class="empOut">Switch employer</button></span></div>
   <div class="pgrid">
    <form class="panel" id="postForm" novalidate>
     <div class="stepper" id="stepper"><button type="button" data-s="0">1<span> · Company</span></button><button type="button" data-s="1">2<span> · Job details</span></button><button type="button" data-s="2">3<span> · Plan & payment</span></button></div>
@@ -392,6 +366,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
  </style>
  <div class="vhead"><div class="wrap"><h1>Employer desk</h1><p>Your applicant database for each job post. Paste the WhatsApp messages or emails you receive. The desk reads them, removes duplicates and builds a table you can shortlist and export to Excel.</p></div></div>
  <div class="wrap band" style="padding-top:0">
+  <div class="empbar"><span>Employer: <b class="empName"></b></span><span><a href="#employer-plans" data-go="pricing">Plans & payment</a> · <button type="button" class="empOut">Switch employer</button></span></div>
   <div class="dtop">
    <div class="panel" style="display:grid;gap:14px;align-content:start">
     <div class="field"><label for="dJob">Job reference</label><select id="dJob"></select><span class="hint">Pick a job, or add the reference you received after posting.</span></div>
@@ -408,6 +383,58 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
   <div class="pipe" id="pipe"></div>
   <div class="tbar"><input id="dSearch" type="search" placeholder="Search name, phone, skill…"><button class="btn b-o" id="dCsv" type="button">Download Excel (CSV)</button><button class="btn b-o" id="dCopy" type="button">Copy table</button></div>
   <div class="tw"><table class="stack"><thead><tr><th>Applicant</th><th>Phone</th><th>Experience</th><th>Expected ৳</th><th>Location</th><th>Received</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div>
+ </div>
+</section>
+
+<!-- EMPLOYER GATE -->
+<section class="view" id="viewGate">
+ <style>
+ .gate{max-width:620px;margin:28px auto 0}
+ .emp-tag{display:inline-block;vertical-align:middle;font-size:13px;font-weight:800;background:var(--y);color:#3a2c00;border-radius:6px;padding:3px 9px;margin-left:8px}
+ .empbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--gd);border-radius:12px;padding:10px 14px;margin:18px 0 0;font-size:14px}
+ .empbar button{background:none;border:0;color:var(--r);font-weight:800;cursor:pointer;min-height:36px}
+ </style>
+ <div class="vhead"><div class="wrap"><h1>Employer area</h1><p>Posting jobs, plans, payment details and the applicant database are for employers and recruiters. Tell us who you are hiring for to continue.</p></div></div>
+ <div class="wrap band" style="padding-top:0">
+  <form class="panel gate" id="gateForm" novalidate>
+   <div class="fgrid">
+    <div class="field full"><label class="req" for="g_company">Company name</label><input id="g_company" maxlength="80" placeholder="e.g. Rahman Knit Composite Ltd" autocomplete="organization"></div>
+    <div class="field"><label class="req" for="g_contact">Your name & designation</label><input id="g_contact" maxlength="60" placeholder="e.g. Karim, HR Manager"></div>
+    <div class="field"><label class="req" for="g_wa">WhatsApp number</label><input id="g_wa" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+    <div class="field full"><label class="req" for="g_email">Company email address</label><input id="g_email" type="email" placeholder="hr@yourcompany.com"><span class="hint">Use your company email. We use it to verify job posts.</span></div>
+   </div>
+   <label style="display:flex;gap:10px;margin-top:14px;font-size:14px"><input id="g_ok" type="checkbox" style="width:18px;height:18px;accent-color:var(--g);flex:none;margin-top:3px"> <span>I am an employer or recruiter hiring for this company.</span></label>
+   <p class="hint" id="gErr" style="color:var(--r)"></p>
+   <button class="btn b-g" type="submit" style="width:100%">Continue to employer area</button>
+   <p class="hint" style="text-align:center;margin:12px 0 0">Looking for a job? <a href="#" data-go="home">Browse jobs</a> — applying is always free.</p>
+  </form>
+ </div>
+</section>
+<!-- PRICING + PAYMENT -->
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.plan{position:relative;background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left}
+.plan.pick{border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 25%,transparent)}
+.plan .pop{position:absolute;top:-12px;right:16px;background:var(--r);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:6px}
+.plan h3{font-size:20px;font-weight:900}
+.plan .pr{font-size:34px;font-weight:900;line-height:1}
+.plan .pr small{font-size:15px;color:var(--mut);font-weight:600}
+.plan ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px;display:grid;gap:4px}
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+.pc{border-radius:14px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:132px}
+.pc b{font-size:18px}.pc .num{font-size:19px;font-weight:900;letter-spacing:.02em;overflow-wrap:anywhere}
+.pc .cp{margin-top:auto;align-self:flex-start;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;min-height:38px}
+.p-bk{background:#d1145a}.p-ng{background:#ec6a1c}.p-rk{background:#7b2d8e}.p-bank{background:#1b3f8f}
+@media(max-width:820px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="band hidden" id="pricing" aria-label="Employer plans and payment">
+ <div class="wrap">
+  <h2>Plans & payment <span class="emp-tag">Employers only</span></h2>
+  <p class="mut">One payment per job post. Applications are unlimited and go straight to you. Job seekers never pay.</p>
+  <div class="plans" id="planCards"></div>
+  <h3 style="font-size:22px;font-weight:900;margin-top:40px">How to pay</h3>
+  <p class="mut sm">Send money, then put the Transaction ID in the job post form. Use your company name as the reference.</p>
+  <div class="pays" id="payCards"></div>
  </div>
 </section>
 
@@ -464,7 +491,7 @@ footer a:hover{color:#fff}
   <div class="fgrid2">
    <div><b style="font-size:20px">JobBillboard.org</b><p style="margin:0">Bangladesh's simple job board. Find work, post jobs and hire on WhatsApp.</p><p style="margin:10px 0 0">WhatsApp: <span id="ftWa"></span></p></div>
    <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
-   <div><b>Employers</b><a href="#post-job" data-go="post">Post a job</a><a href="#employer-desk" data-go="desk">Employer desk</a><a href="#pricing" data-go="pricing">Pricing & payment</a></div>
+   <div><b>Employers</b><a href="#post-job" data-go="post">Post a job</a><a href="#employer-desk" data-go="desk">Employer desk</a><a href="#employer-plans" data-go="pricing">Plans (employers)</a></div>
    <div><b>Categories</b><div id="ftCats"></div></div>
   </div>
   <div class="partner">
@@ -474,7 +501,7 @@ footer a:hover{color:#fff}
     <span><small>Technology partner</small><b>Guulba</b></span><i>www.guulba.com ↗</i>
    </a>
   </div>
-  <div class="copy"><span>© <span id="yr"></span> JobBillboard.org</span><span>Payments: bKash · Nagad · Rocket · The City Bank</span></div>
+  <div class="copy"><span>© <span id="yr"></span> JobBillboard.org</span><span>Job seekers never pay to apply</span></div>
  </div>
 </footer>
 <a class="fab" id="fab" href="#" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
@@ -508,17 +535,7 @@ dialog::backdrop{background:rgba(5,20,13,.6)}
 /* ================= SETTINGS — edit these ================= */
 const SITE_WA='01580394344';            // JobBillboard WhatsApp (receives job posts, reports)
 const SHOW_DEMO_JOBS=true;              // set false once real jobs are live
-const PLANS=[
- {id:'basic',name:'Basic',price:499,days:15,perks:['Listed for 15 days','Apply by WhatsApp & email','Applicant database in Employer desk']},
- {id:'featured',name:'Featured',price:1499,days:30,pop:true,perks:['Listed for 30 days','Top of the list with Featured badge','Shown on the homepage billboard','Applicant database in Employer desk']},
- {id:'premium',name:'Premium',price:2999,days:30,perks:['Everything in Featured','Shared on JobBillboard Facebook, LinkedIn & WhatsApp groups','"Urgent hiring" badge','Priority publishing']}
-];
-const PAY=[
- {id:'bkash',name:'bKash',cls:'p-bk',num:'01534000897',how:'Send Money / Payment'},
- {id:'nagad',name:'Nagad',cls:'p-ng',num:'01534000897',how:'Send Money'},
- {id:'rocket',name:'Rocket',cls:'p-rk',num:'01534000897',how:'Send Money'},
- {id:'bank',name:'Bank transfer',cls:'p-bank',num:'2803311366001',how:'The City Bank Limited, Uttara Branch'}
-];
+let PLANS=[],PAY=[];                     // prices & payment load from employer.js (employers only)
 const CATS=['HR & Admin','Production & Quality','Merchandising','IT & Software','Accounts & Finance','Sales & Marketing','Engineering & Maintenance','Supply Chain & Logistics','Driving & Delivery','Customer Service','Teaching & Training','Healthcare','Security & Facilities','Others'];
 const LOCS=['Dhaka','Gazipur','Narayanganj','Chattogram','Savar','Mymensingh','Cumilla','Sylhet','Khulna','Rajshahi','Bogura','Rangpur','Barishal','Remote','Others'];
 const TYPES=['Full-time','Part-time','Contract','Internship','Remote'];
@@ -556,7 +573,6 @@ let saved=store.get('saved',[]);
 $('#menuBtn').onclick=()=>{const o=$('#links').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
 $('#fab').href=$('#reportLink').href='https://wa.me/'+waNum(SITE_WA)+'?text='+encodeURIComponent('Hello JobBillboard, ');
 $('#ftWa').textContent='+88'+SITE_WA;$('#yr').textContent=new Date().getFullYear();
-$('#fromPrice').textContent=Math.min(...PLANS.map(p=>p.price)).toLocaleString('en-IN');
 $('#ftCats').innerHTML=CATS.slice(0,5).map(c=>`<a href="#" data-cat="${esc(c)}">${esc(c)}</a>`).join('');
 
 // ---------- stats ----------
@@ -675,32 +691,50 @@ let viewNow='home';
 const setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){location.hash=h}};
 function go(v,noScroll){
  $('#links').classList.remove('open');
- const map={post:'#viewPost',desk:'#viewDesk'};
- $('#viewHome').style.display=(v in map)?'none':'';$('#pricing').style.display=(v in map)?'none':'';
+ if((v==='post'||v==='desk'||v==='pricing')&&!isEmp()){gateNext=v;v='gate'}
+ const map={post:'#viewPost',desk:'#viewDesk',gate:'#viewGate',pricing:'#viewPost'};
+ $('#viewHome').style.display=(v in map)?'none':'';
+ $('#pricing').classList.toggle('hidden',!(isEmp()&&(v==='post'||v==='pricing')));
  $$('.view').forEach(x=>x.classList.toggle('on','#'+x.id===map[v]));
- $$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.go===v));
+ $$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.go===v||(v==='gate'&&a.dataset.go===gateNext)));
  if(v==='saved'){F.saved=true;render()}
- viewNow=v==='saved'||v==='pricing'?'home':v;
+ viewNow=v==='saved'?'home':v;
  if(noScroll)return;
  if(v==='pricing')$('#pricing').scrollIntoView();else if(v==='saved')$('#jobs').scrollIntoView();else window.scrollTo(0,0);
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const v=a.dataset.go;go(v);setHash({post:'post-job',desk:'employer-desk',pricing:'pricing',saved:'saved-jobs'}[v]||'');if(v==='home'){F.saved=false;render()}});
-function route(){const h=location.hash.slice(1);if(h==='post-job')go('post');else if(h==='employer-desk')go('desk');else if(h==='pricing')go('pricing');else if(h==='saved-jobs')go('saved');else if(h.startsWith('job-')){go('home',true);openJob(h.slice(4))}else go('home',true)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const v=a.dataset.go;go(v);setHash({post:'post-job',desk:'employer-desk',pricing:'employer-plans',saved:'saved-jobs'}[v]||'');if(v==='home'){F.saved=false;render()}});
+function route(){const h=location.hash.slice(1);if(h==='post-job')go('post');else if(h==='employer-desk')go('desk');else if(h==='employer-plans'||h==='pricing')go('pricing');else if(h==='saved-jobs')go('saved');else if(h.startsWith('job-')){go('home',true);openJob(h.slice(4))}else go('home',true)}
 window.addEventListener('hashchange',route);
 
-// ---------- pricing + payment ----------
+// ---------- employer area ----------
+let gateNext='post';
+const isEmp=()=>{const e=store.get('emp',null);return !!(e&&e.company&&e.email)};
+let empLoaded=false;
+function loadEmp(){return new Promise(res=>{if(empLoaded)return res();const sc=document.createElement('script');sc.src='employer.js?v='+Date.now();sc.onload=()=>{const E=window.JBB_EMP||{};PLANS=E.PLANS||[];PAY=E.PAY||[];empLoaded=true;if(PLANS.length&&!PLANS.some(p=>p.id===plan))plan=PLANS[0].id;renderPricing();syncPost();res()};sc.onerror=()=>{toast('Could not load plans — please refresh');res()};document.head.appendChild(sc)})}
+function empUI(){const e=store.get('emp',{});$$('.empName').forEach(x=>x.textContent=e.company?e.company+' · '+e.email:'');
+ [['p_company','company'],['p_contact','contact'],['p_wa','wa'],['p_email','email']].forEach(([id,k])=>{const el=$('#'+id);if(el&&!el.value&&e[k])el.value=e[k]})}
+$('#gateForm').onsubmit=ev=>{ev.preventDefault();const v=id=>$('#g_'+id).value.trim();const e={company:v('company'),contact:v('contact'),wa:v('wa'),email:v('email')};
+ const bad=[];if(!e.company)bad.push('company name');if(!e.contact)bad.push('your name');if(!okBD(e.wa))bad.push('WhatsApp number (01XXXXXXXXX)');if(!/^\S+@\S+\.\S+$/.test(e.email))bad.push('company email');if(!$('#g_ok').checked)bad.push('employer confirmation');
+ ['company','contact','wa','email'].forEach(k=>$('#g_'+k).classList.toggle('err',bad.some(b=>b.startsWith({company:'company name',contact:'your name',wa:'WhatsApp',email:'company email'}[k]))));
+ if(bad.length){$('#gErr').textContent='Please check: '+bad.join(', ');return}
+ store.set('emp',e);empUI();loadEmp().then(()=>{go(gateNext);setHash({post:'post-job',desk:'employer-desk',pricing:'employer-plans'}[gateNext]);syncPost()})};
+document.addEventListener('click',ev=>{if(!ev.target.closest('.empOut'))return;try{localStorage.removeItem('jbb_emp')}catch(x){}empLoaded=false;PLANS=[];PAY=[];['p_company','p_contact','p_wa','p_email'].forEach(id=>$('#'+id).value='');gateNext='post';go('post');setHash('post-job');toast('Signed out of employer area')});
+
+// ---------- pricing + payment (employers only) ----------
 const planHTML=(p,sel)=>`<button type="button" class="plan${sel===p.id?' pick':''}" data-plan="${p.id}">${p.pop?'<span class="pop">Most chosen</span>':''}<h3>${esc(p.name)}</h3><div class="pr">${tk(p.price)} <small>/ job · ${p.days} days</small></div><ul>${p.perks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></button>`;
 let plan='featured',pay='bkash';
+function renderPricing(){
 $('#planCards').innerHTML=PLANS.map(p=>planHTML(p)).join('');
-$('#planCards').onclick=e=>{const b=e.target.closest('[data-plan]');if(b){plan=b.dataset.plan;go('post');setHash('post-job');step(2);syncPost()}};
+$('#planCards').onclick=e=>{const b=e.target.closest('[data-plan]');if(b){plan=b.dataset.plan;go('post');setHash('post-job');step(2);syncPost();window.scrollTo(0,0)}};
 $('#payCards').innerHTML=PAY.map(p=>`<div class="pc ${p.cls}"><b>${esc(p.name)}</b><span style="font-size:14px;opacity:.9">${esc(p.how)}</span><span class="num">${esc(p.num)}</span>${p.id==='bank'?'<span style="font-size:13px;opacity:.9">A/C name: as shared on WhatsApp</span>':''}<button class="cp" data-cp="${esc(p.num)}">Copy number</button></div>`).join('');
+$('#miniPay').innerHTML=PAY.map(p=>`<label><input type="radio" name="pay" value="${p.id}"${p.id===pay?' checked':''} style="accent-color:var(--g);width:18px;height:18px"> <b>${esc(p.name)}</b> <span class="mut sm" style="margin-left:auto">${esc(p.num)}</span></label>`).join('');
+}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cp]');if(c){e.preventDefault();copy(c.dataset.cp,'Number copied: '+c.dataset.cp)}});
 
 // ---------- post a job ----------
 const fill=(el,a,d)=>$(el).innerHTML=a.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('');
 fill('#p_industry',INDUSTRIES);fill('#p_cat',CATS);fill('#p_type',TYPES);fill('#p_loc',LOCS);fill('#p_level',LEVELS);
 const dl=new Date();dl.setDate(dl.getDate()+21);$('#p_dl').value=ymd(dl);$('#p_dl').min=ymd(new Date());
-$('#miniPay').innerHTML=PAY.map(p=>`<label><input type="radio" name="pay" value="${p.id}"${p.id===pay?' checked':''} style="accent-color:var(--g);width:18px;height:18px"> <b>${esc(p.name)}</b> <span class="mut sm" style="margin-left:auto">${esc(p.num)}</span></label>`).join('');
 const draft=store.get('draft',{});Object.entries(draft).forEach(([k,v])=>{const el=$('#'+k);if(el&&k!=='p_dl')el.type==='checkbox'?el.checked=v:el.value=v});
 let st=0;
 function step(n){st=n;$$('.pstep').forEach(s=>s.classList.toggle('hidden',+s.dataset.s!==n));$$('#stepper button').forEach(b=>{b.classList.toggle('on',+b.dataset.s===n);b.classList.toggle('done',+b.dataset.s<n)});$('#pBack').style.visibility=n?'visible':'hidden';$('#pNext').classList.toggle('hidden',n===2);$('#pSend').classList.toggle('hidden',n!==2);$('#pErr').textContent=''}
@@ -715,6 +749,7 @@ const lines=id=>$('#'+id).value.split('\n').map(s=>s.replace(/^[-•*\d.)\s]+/,'
 function postJob(){const v=id=>$('#'+id).value.trim();return {id:ref,plan,title:v('p_title')||'Your job title',company:v('p_company')||'Your company',location:v('p_loc'),area:v('p_area'),category:v('p_cat'),type:v('p_type'),level:v('p_level'),vacancies:+v('p_vac')||1,experience:v('p_exp'),education:v('p_edu'),salaryMin:+v('p_smin')||0,salaryMax:+v('p_smax')||0,negotiable:$('#p_neg').checked,posted:ymd(new Date()),deadline:v('p_dl'),whatsapp:v('p_wa').replace(/\D/g,'').replace(/^88/,''),email:v('p_email'),summary:v('p_sum'),responsibilities:lines('p_resp'),requirements:lines('p_reqs'),benefits:lines('p_ben')}}
 let ref=store.get('ref','')||('JBB-'+String(Date.now()).slice(-6));store.set('ref',ref);
 function syncPost(){const P=PLANS.find(p=>p.id===plan),M=PAY.find(p=>p.id===pay);
+ if(!P||!M){$('#postPreview').innerHTML=card(postJob(),true);$('#postPlans').innerHTML='<p class="hint">Plans load in the employer area.</p>';return}
  $('#postPlans').innerHTML=PLANS.map(p=>planHTML(p,plan)).join('');
  $('#postTotal').textContent=tk(P.price);
  $('#payInfo').innerHTML=M.id==='bank'?`Transfer <b>${tk(P.price)}</b> to The City Bank Limited, Uttara Branch, A/C <b>${M.num}</b><button type="button" class="btn b-o cp" data-cp="${M.num}" style="min-height:36px">Copy</button>`:`Send <b>${tk(P.price)}</b> by ${esc(M.name)} to <b>${M.num}</b><button type="button" class="btn b-o cp" data-cp="${M.num}" style="min-height:36px">Copy</button><div class="hint" style="font-weight:400;margin-top:6px">Reference: your company name</div>`;
@@ -725,7 +760,7 @@ function syncPost(){const P=PLANS.find(p=>p.id===plan),M=PAY.find(p=>p.id===pay)
 $('#postForm').oninput=syncPost;
 $('#postPlans').onclick=e=>{const b=e.target.closest('[data-plan]');if(b){plan=b.dataset.plan;syncPost()}};
 $('#miniPay').onchange=e=>{pay=e.target.value;syncPost()};
-$('#postForm').onsubmit=e=>{e.preventDefault();for(let i=0;i<3;i++)if(!valid(i))return step(i);
+$('#postForm').onsubmit=e=>{e.preventDefault();if(!PLANS.length){toast('Plans are still loading');return}for(let i=0;i<3;i++)if(!valid(i))return step(i);
  const j=postJob(),P=PLANS.find(p=>p.id===plan),M=PAY.find(p=>p.id===pay),v=id=>$('#'+id).value.trim();
  const msg=['*New job post — JobBillboard*','Reference: '+ref,'Plan: '+P.name+' ('+tk(P.price)+', '+P.days+' days)','Payment: '+M.name+' · TrxID '+v('p_txn')+' · from '+(v('p_from')||'-'),'———','Company: '+j.company+' ('+v('p_industry')+')','Contact: '+v('p_contact'),'WhatsApp: '+j.whatsapp,'Email: '+j.email,'Website: '+(v('p_web')||'-'),'———','Job: '+j.title,'Category: '+j.category+' · '+j.type+' · '+j.level,'Location: '+(j.area?j.area+', ':'')+j.location,'Salary: '+salTxt(j),'Vacancies: '+j.vacancies,'Deadline: '+j.deadline,'———','JOBDATA:'+JSON.stringify(j)+','].join('\n');
  openUrl('https://wa.me/'+waNum(SITE_WA)+'?text='+encodeURIComponent(msg));
@@ -734,6 +769,7 @@ $('#postForm').onsubmit=e=>{e.preventDefault();for(let i=0;i<3;i++)if(!valid(i))
  $('#postDone')._msg=msg;$('#postDone').classList.remove('mut');deskInit(ref);toast('Job sent — reference '+ref)};
 $('#postDone').onclick=e=>{if(e.target.closest('[data-cpmsg2]'))copy($('#postDone')._msg,'Job post copied');if(e.target.id==='newPost'){ref='JBB-'+String(Date.now()).slice(-6);store.set('ref',ref);step(0);syncPost();$('#postDone').innerHTML='Fill the form again for your next job. A new reference: <b>'+esc(ref)+'</b>'}};
 step(0);syncPost();
+if(isEmp()){empUI();loadEmp()}
 
 // ---------- employer desk ----------
 const STAT=['New','Shortlisted','Interview','Hired','Rejected'];let fStat='',dRef='';
