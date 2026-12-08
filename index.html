@@ -832,7 +832,7 @@ details p{margin:8px 0 0;color:var(--mut)}
    <li>Never pay any money to apply or to "confirm" a job.</li>
    <li>Real employers do not ask for bKash payments from applicants.</li>
    <li>Meet only at the company office for interviews.</li>
-   <li>See something suspicious? <a href="#" id="reportLink" style="color:#fff;font-weight:800">Report it on WhatsApp</a> and we will remove it.</li>
+   <li>See something suspicious? <a href="#" id="reportLink" target="_blank" rel="noopener" style="color:#fff;font-weight:800">Report it on WhatsApp</a> and we will remove it.</li>
   </ul></div>
   <div>
    <h2 style="margin-bottom:8px">Questions</h2>
@@ -883,7 +883,7 @@ footer a:hover{color:#fff}
   <div class="copy"><span>© <span id="yr"></span> JobBillboard.org · Job seekers never pay to apply</span><span><a href="#career-ladder" data-go="ladder" style="display:inline;padding:0">Career Ladder Bands</a> © <span class="yr2"></span> Abdulla A. B. — Manufacturing Development and Resilience</span></div>
  </div>
 </footer>
-<a class="fab" id="fab" href="#" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
 
 <!-- Job detail + apply dialog -->
 <style>
@@ -1074,7 +1074,7 @@ function sendApp(mode){const v=k=>$('#a_'+k).value.trim();const a={name:v('name'
  const {note,...keep}=a;store.set('me',keep);const j=cur,msg=appMsg(j,a);
  const applied=store.get('applied',{});applied[j.id]=ymd(new Date());store.set('applied',applied);
  if(mode==='wa')openUrl('https://wa.me/'+waNum(j.whatsapp)+'?text='+encodeURIComponent(msg));
- else location.href='mailto:'+j.email+'?subject='+encodeURIComponent('Application: '+j.title+' ('+j.id+') — '+a.name)+'&body='+encodeURIComponent(msg.replace(/\*/g,''));
+ else openUrl('mailto:'+j.email+'?subject='+encodeURIComponent('Application: '+j.title+' ('+j.id+') — '+a.name)+'&body='+encodeURIComponent(msg.replace(/\*/g,'')));
  dlg.innerHTML=`<div class="dh"><button class="x" data-x aria-label="Close">✕</button><h2 id="dlgTitle">Almost done — attach your CV</h2></div><div class="db">
  <div class="ok"><b>${mode==='wa'?'WhatsApp should now be open with your application.':'Your email app should now be open with your application.'}</b><p style="margin:8px 0 0">${mode==='wa'?'Tap Send, then tap 📎 → Document and send your CV (PDF).':'Attach your CV (PDF) and press Send.'}</p></div>
  <p class="mut sm" style="margin:0">If nothing opened, send it yourself to <b>${esc(mode==='wa'?'+88'+j.whatsapp:j.email)}</b>. <button class="btn b-o" data-cpmsg style="min-height:38px;margin-left:6px">Copy application text</button></p>
@@ -1310,6 +1310,11 @@ const COLS=[['ref','Job ref'],['name','Name'],['phone','Phone'],['email','Email'
 $('#dCsv').onclick=()=>{const R=rows();if(!R.length){toast('No applicants to export');return}const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='﻿'+[COLS.map(x=>c(x[1])).join(','),...R.map(a=>COLS.map(([k])=>c(a[k])).join(','))].join('\r\n');
  try{const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download=(dRef||'applicants')+'-applicants.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Excel file downloaded')}catch(e){toast('Download blocked — use Copy table')}};
 $('#dCopy').onclick=()=>{const R=rows();if(!R.length){toast('No applicants to copy');return}copy([COLS.map(x=>x[1]).join('\t'),...R.map(a=>COLS.map(([k])=>String(a[k]??'').replace(/\s+/g,' ')).join('\t'))].join('\n'),'Table copied — paste into Excel')};
+
+// ---------- links leaving the site open in a new tab ----------
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';
+ let ext=/^(mailto:|tel:|whatsapp:)/i.test(h);if(/^https?:/i.test(h)){try{ext=new URL(h).host!==location.host}catch(x){ext=true}}
+ if(ext){a.target='_blank';a.rel='noopener'}},true);
 
 // ---------- start ----------
 render();deskInit(store.get('ref','')&&deskData()[store.get('ref','')]?store.get('ref',''):'');route();
