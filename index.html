@@ -762,7 +762,8 @@ details p{margin:8px 0 0;color:var(--mut)}
 
 <style>
 footer{background:#08442b;color:#cfe8da;padding:40px 0 28px;font-size:15px}
-.fgrid2{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px}
+.fgrid2{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:1000px){.fgrid2{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid2>div:first-child{grid-column:1/-1}}
 footer b{color:#fff;display:block;margin-bottom:8px}
 footer a{text-decoration:none;display:block;padding:3px 0}
 footer a:hover{color:#fff}
@@ -785,6 +786,7 @@ footer a:hover{color:#fff}
    <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#now-hiring" data-go="hiring">Companies hiring</a><a href="#career-guide" data-go="career">Career guide &amp; job alerts</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
    <div><b>Employers</b><a href="#employers" data-go="employers">Employer home</a><a href="#post-job" data-go="post">Post a job</a><a href="#now-hiring" data-go="partner">Recruitment partner</a><a href="#people-guide" data-go="people">People management guide</a><a href="#employer-desk" data-go="desk">Employer desk</a><a href="#employer-plans" data-go="pricing">Plans (employers)</a></div>
    <div><b>Categories</b><div id="ftCats"></div><a href="#news" data-go="news" style="margin-top:8px;font-weight:700">News &amp; announcements</a></div>
+   <div><b>Industries</b><div id="ftInd"></div></div>
   </div>
   <div class="partner">
    <p>Built and run with applied AI by our technology partner.</p>
@@ -989,10 +991,10 @@ function hiringData(){const m=new Map();
  LIVE.forEach(j=>{if(!m.has(j.company))m.set(j.company,{name:j.company,industry:j.category,location:j.location,jobs:[],demo:j.demo});m.get(j.company).jobs.push(j)});
  return [...m.values()].filter(c=>c.jobs.length).sort((a,b)=>(PSET.has(b.name)-PSET.has(a.name))||b.jobs.length-a.jobs.length)}
 function renderHiring(){const all=hiringData(),q=$('#nhQ').value.trim().toLowerCase();
- const L=all.filter(c=>!q||[c.name,c.industry,c.location,...c.jobs.map(j=>j.title)].join(' ').toLowerCase().includes(q));
+ const L=all.filter(c=>(!indF||indF[1].some(k=>new RegExp('\\b'+k,'i').test([c.industry,...c.jobs.map(j=>j.category+' '+j.title)].join(' '))))).filter(c=>!q||[c.name,c.industry,c.location,...c.jobs.map(j=>j.title)].join(' ').toLowerCase().includes(q));
  const vac=all.reduce((a,c)=>a+c.jobs.reduce((x,j)=>x+(+j.vacancies||1),0),0);
  $('#nhStats').innerHTML=[[all.length,'companies hiring'],[all.reduce((a,c)=>a+c.jobs.length,0),'open roles'],[vac,'vacancies']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
- $('#nhCount').textContent=L.length+' companies · applying is always free';
+ $('#nhCount').innerHTML=esc(L.length+' companies · applying is always free')+(indF?` · <button type="button" id="indClr" style="border:0;background:var(--gd);border-radius:999px;padding:4px 10px;font-weight:700;cursor:pointer">${esc(indF[0])} ✕</button>`:'');
  $('#cos').innerHTML=L.map(c=>{const v=c.jobs.reduce((x,j)=>x+(+j.vacancies||1),0);return `<article class="co-card">
   <div class="co-top"><div class="av" style="background:${avColor(c.name)}">${esc(initials(c.name)||'J')}</div><div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.industry||'')}${c.location?' · '+esc(c.location):''}${c.size?' · '+esc(c.size):''}</div></div></div>
   <div class="badges">${PSET.has(c.name)?'<span class="pbadge">★ Talent Acquisition Partner</span>':''}${c.demo?'<span class="bdg d">Sample</span>':''}</div>
@@ -1001,6 +1003,11 @@ function renderHiring(){const all=hiringData(),q=$('#nhQ').value.trim().toLowerC
   <div class="co-foot"><b>${c.jobs.length} open role${c.jobs.length>1?'s':''} · ${v} vacanc${v>1?'ies':'y'}</b><button class="btn b-g" data-co="${esc(c.name)}" style="min-height:40px">See jobs</button></div></article>`}).join('')||'<div class="empty"><h3>No companies match</h3><p class="mut">Try another name or industry.</p></div>';
  $('#nhDemo').textContent=all.some(c=>c.demo)?'Companies marked “Sample” show how partner companies appear. Real partners appear here as they join.':''}
 $('#nhQ').oninput=renderHiring;
+const INDS=[['Apparel, Textile & Footwear',['garment','rmg','textile','footwear','apparel','knit','woven','merchandis']],['Aerospace & Defense',['aerospace','defen']],['Automotive',['automotive','vehicle','motor']],['Consumer Products',['fmcg','consumer','sales']],['Education',['education','teaching','school','universit']],['Energy',['energy','power','electric']],['Financial Institutions',['bank','finance','account']],['Health Care',['health','pharma','hospital']],['Industrial Goods',['packaging','engineering','industrial','maintenance','production']],['Insurance',['insurance']],['Principal Investors & Private Equity',['investment','equity']],['Public Sector',['public','government']],['Retail',['retail','shop']],['Technology, Media & Telecom',['it\\b','software','technology','telecom','media']],['Transportation & Logistics',['logistic','transport','driving','supply chain']],['Travel & Tourism',['travel','tourism','hotel']],['Urban Planning',['urban','construction','real estate']]];
+let indF=null;
+$('#ftInd').innerHTML=INDS.map((x,i)=>`<a href="#now-hiring" data-ind="${i}">${esc(x[0])}</a>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ind]');if(a){e.preventDefault();e.stopPropagation();indF=INDS[+a.dataset.ind];$('#nhQ').value='';go('hiring');setHash('now-hiring');renderHiring();return}
+ if(e.target.id==='indClr'){indF=null;renderHiring()}},true);
 $('#cos').onclick=e=>{const b=e.target.closest('[data-co]');if(!b)return;F.co=b.dataset.co;F.saved=false;go('home',true);setHash('');render();$('#jobs').scrollIntoView()};
 fill2('#t_ind',INDUSTRIES);
 $('#tpForm').onsubmit=e=>{e.preventDefault();const v=id=>$('#t_'+id).value.trim();const bad=[];
