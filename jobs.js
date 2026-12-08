@@ -11,6 +11,9 @@
 
    To remove a job: delete its line. Expired jobs (deadline passed) hide
    themselves automatically.
+   Career Ladder grade: the site reads the grade from the job title
+   (e.g. "Assistant Manager" = MLM · M1). To set it yourself, add
+   "grade":"M1" (codes T1, O1–O4, M1–M5, S1–S5, E1–E3, C1–C2).
    Lines with  demo:true  are sample listings. Delete them all once you
    have real jobs (or set SHOW_DEMO_JOBS = false in index.html).
    ===================================================================== */

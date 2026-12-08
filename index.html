@@ -60,6 +60,19 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .links a:hover,.links a.on{background:var(--gd)}
 .links a.b-r,.links a.b-r.on,.links a.b-r:hover{background:var(--r);color:#fff}.links a.b-r:hover{background:#c92330}
 .aud-l{display:inline-flex;align-items:center;gap:8px}
+.dd{position:relative}
+.car{font-size:11px;opacity:.6;transition:transform .2s}
+.ddp{position:absolute;top:calc(100% + 8px);left:0;width:360px;background:var(--card);border:1px solid var(--ln);border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.18);padding:10px;display:grid;gap:2px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s;z-index:50}
+.ddp::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.ddp.s{border-top:4px solid var(--g2)}.ddp.e{border-top:4px solid #e0a400}
+.dd:hover .ddp,.dd:focus-within .ddp,.dd.open .ddp{opacity:1;visibility:visible;transform:none}
+.dd:hover .car,.dd.open .car{transform:rotate(180deg)}
+.ddh{margin:4px 10px 6px;font-size:12px;font-weight:800;color:var(--mut)}
+.links .ddp a{display:grid;gap:2px;padding:10px 12px;border-radius:10px;font-weight:400}
+.links .ddp a b{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.links .ddp a span{font-size:13px;color:var(--mut);line-height:1.35}
+.links .ddp a:hover{background:var(--gd)}
+.new{font-style:normal;font-size:10px;font-weight:900;background:var(--r);color:#fff;border-radius:5px;padding:1px 6px}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}.dot.s{background:var(--g2)}.dot.e{background:#e0a400}
 .links a.aud-l.on{background:var(--gd)}
 .heart{font-size:17px}.heart .lbl{display:none;font-size:15px}@media(max-width:900px){.heart .lbl{display:inline}}
@@ -78,7 +91,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .sub .sw{margin-left:auto;color:var(--r)}
 .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--r);color:#fff;font-size:12px;margin-left:4px}
 .menu{display:none;margin-left:auto;background:none;border:1.5px solid var(--ln);border-radius:10px;width:46px;height:46px;cursor:pointer}
-@media(max-width:900px){.links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 16px 16px;border-bottom:1px solid var(--ln);box-shadow:0 20px 30px rgba(0,0,0,.12)}.links.open{display:flex}.menu{display:block}.sub{top:66px}}
+@media(max-width:900px){.links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 16px 16px;border-bottom:1px solid var(--ln);box-shadow:0 20px 30px rgba(0,0,0,.12)}.links.open{display:flex}.menu{display:block}.sub{top:66px}.ddp{position:static;width:auto;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-left:3px solid var(--ln);border-radius:0;margin:0 0 6px 14px;padding:0 0 0 6px}.ddp.s{border-top:0;border-left-color:var(--g2)}.ddp.e{border-top:0;border-left-color:#e0a400}.ddh{display:none}.links .ddp a span{display:none}.car{display:none}}
 </style>
 <div class="top">Job seekers <b>never pay</b> · Apply on <b>WhatsApp</b> or <b>email</b> · Employers: post a job in 3 minutes</div>
 <header>
@@ -89,8 +102,24 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
   </a>
   <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
   <nav class="links" id="links" aria-label="Main">
-   <a href="#" data-go="home" data-aud="seekers" class="aud-l"><span class="dot s"></span>Job seekers</a>
-   <a href="#employers" data-go="employers" data-aud="employers" class="aud-l"><span class="dot e"></span>Employers</a>
+   <div class="dd"><a href="#" data-go="home" data-aud="seekers" class="aud-l" aria-haspopup="true"><span class="dot s"></span>Job seekers <span class="car" aria-hidden="true">▾</span></a>
+    <div class="ddp s" role="menu">
+     <p class="ddh">For job seekers · always free</p>
+     <a href="#" data-go="home"><b>Find jobs</b><span>Search all open jobs by category, location, salary and career band</span></a>
+     <a href="#career-ladder" data-go="ladder"><b>Career Ladder <i class="new">New</i></b><span>See your band and grade from MTO to CEO, and the jobs at each step</span></a>
+     <a href="#now-hiring" data-go="hiring"><b>Companies hiring</b><span>Partner companies and their open roles</span></a>
+     <a href="#career-guide" data-go="career"><b>Career guide &amp; job alerts</b><span>CV, interview and salary tips; WhatsApp alerts</span></a>
+     <a href="#saved-jobs" data-go="saved"><b>Saved jobs</b><span>Your shortlist, with closing-soon reminders</span></a>
+    </div></div>
+   <div class="dd"><a href="#employers" data-go="employers" data-aud="employers" class="aud-l" aria-haspopup="true"><span class="dot e"></span>Employers <span class="car" aria-hidden="true">▾</span></a>
+    <div class="ddp e" role="menu">
+     <p class="ddh">For employers &amp; recruiters</p>
+     <a href="#post-job" data-go="post"><b>Post a job</b><span>Three steps with a live preview</span></a>
+     <a href="#employer-desk" data-go="desk"><b>Employer desk</b><span>Applicant database for each job; export to Excel</span></a>
+     <a href="#now-hiring" data-go="partner"><b>Recruitment partner</b><span>We run your hiring from brief to day 90</span></a>
+     <a href="#career-ladder" data-go="ladder"><b>Career Ladder bands</b><span>Grade your roles from MTO to CEO</span></a>
+     <a href="#people-guide" data-go="people"><b>People management guide</b><span>Hire, pay, develop and keep people well</span></a>
+    </div></div>
    <a href="#now-hiring" data-go="hiring">Companies hiring</a>
    <a href="#news" data-go="news">News</a>
    <a href="#saved-jobs" data-go="saved" class="heart" aria-label="Saved jobs">♥<span class="lbl"> Saved jobs</span><span class="cnt" id="savedCnt">0</span></a>
@@ -252,6 +281,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
    <div><b class="sm">Category</b><div class="opts" id="fCat"></div></div>
    <div><b class="sm">Location</b><div class="opts" id="fLoc"></div></div>
    <div><b class="sm">Job type</b><div class="opts" id="fType"></div></div>
+   <div><b class="sm">Career band <a href="#career-ladder" data-go="ladder" style="font-weight:700;font-size:12px;margin-left:6px">What is this?</a></b><div class="opts" id="fBand"></div></div>
    <div><b class="sm">Level</b><div class="opts" id="fLvl"></div></div>
    <div class="field"><label for="fSal">Minimum salary: <span id="fSalV">Any</span></label><input id="fSal" type="range" min="0" max="80000" step="5000" value="0" style="accent-color:var(--g);min-height:30px;padding:0;border:0"></div>
    <div class="field"><label for="fAge">Posted</label><select id="fAge"><option value="0">Any time</option><option value="1">Last 24 hours</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option></select></div>
@@ -572,6 +602,57 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
  <div class="wrap band"><div class="nlist" id="nList"></div></div>
 </section>
 
+<!-- CAREER LADDER -->
+<section class="view" id="viewLadder">
+ <style>
+ .lh{background:#0f1b2d;color:#fff;padding:clamp(28px,4vw,52px) 0}
+ .lh h1{font-size:clamp(30px,4.2vw,48px);font-weight:900;letter-spacing:-.02em}
+ .lh h1 span{color:#7fe0d0}
+ .lh p{color:#c9d6e8;max-width:46em;margin:10px 0 0;font-size:17px}
+ .lh .bnl{font-family:"Hind Siliguri",sans-serif;color:#9fb4cf;margin-top:6px}
+ .myexp{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px}
+ .myexp label{font-weight:800}
+ .myexp input[type=range]{flex:1 1 220px;accent-color:#7fe0d0;min-height:30px}
+ .myexp output{font-size:26px;font-weight:900;color:#7fe0d0;min-width:4ch}
+ .myexp .res{flex:1 1 100%;color:#dbe6f3;font-size:15px}
+ .lad{display:grid;gap:10px}
+ .lrow{display:grid;grid-template-columns:200px 96px minmax(0,1fr);gap:10px;align-items:stretch}
+ .lband{border-radius:12px;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+ .lband b{font-size:21px;font-weight:900}.lband span{font-size:13px;opacity:.85}
+ .lexp{border-radius:12px;border:1px solid var(--ln);background:var(--card);display:grid;place-items:center;font-weight:900;font-size:19px;text-align:center}
+ .lexp small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+ .lgr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .gc{position:relative;border:1.5px solid var(--ln);background:var(--card);border-radius:12px;padding:12px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:3px;justify-content:center;min-height:92px;transition:transform .15s,border-color .15s,box-shadow .15s}
+ .gc:hover,.gc:focus-visible{transform:translateY(-2px);border-color:var(--g);box-shadow:0 10px 22px rgba(0,0,0,.08)}
+ .gc b{font-size:15px;font-weight:800;line-height:1.2}
+ .gc i{font-style:normal;font-size:12px;font-weight:700;color:#8a5a00}
+ .gc small{font-size:12px;color:var(--mut)}
+ .gc.dir{background:#fff4e2;border-color:#f3d3a3}
+ :root[data-theme=dark] .gc.dir{background:#2b2210;border-color:#6b5414}
+ .gc .jc{position:absolute;top:6px;right:6px;min-width:22px;height:22px;border-radius:11px;background:var(--g);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;padding:0 6px}
+ .gc.ok{outline:3px solid #2bb3a0;outline-offset:-1px}
+ .gc.next{outline:3px dashed #e0a400;outline-offset:-1px}
+ .gc.dim{opacity:.68}
+ .lkey{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;color:var(--mut);align-items:center}
+ .lkey i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+ .credit{margin-top:22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:12px;font-size:14px}
+ .credit b{font-weight:900}
+ .lexp-m{display:none}
+ @media(max-width:900px){.lrow{grid-template-columns:1fr}.lexp{display:none}.lexp-m{display:inline}.lband{flex-direction:row;justify-content:space-between;align-items:center;gap:10px}.lgr{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+ </style>
+ <div class="lh"><div class="wrap">
+  <h1>Career Ladder — <span>from Management Trainee to CEO.</span></h1>
+  <div class="bnl">ক্যারিয়ার ল্যাডার — এমটিও থেকে সিইও পর্যন্ত, এক নজরে</div>
+  <p>One clear path, one grade at a time. Find your band, see the next step, and open the jobs at each grade.</p>
+  <div class="myexp"><label for="myYrs">My experience</label><input id="myYrs" type="range" min="0" max="30" step="1" value="3" aria-describedby="myRes"><output id="myYrsV">3 yrs</output><div class="res" id="myRes"></div></div>
+ </div></div>
+ <div class="wrap band">
+  <div class="lad" id="lad"></div>
+  <div class="lkey"><span><i style="background:#fff4e2;border:1px solid #f3d3a3"></i>Director title / VP–President equivalent</span><span><i style="outline:3px solid #2bb3a0"></i>Within your experience</span><span><i style="outline:3px dashed #e0a400"></i>Your next step</span><span><b style="background:var(--g);color:#fff;border-radius:9px;padding:0 6px">n</b> open jobs at this grade — click to see them</span><span>Years = minimum eligibility, not automatic promotion.</span></div>
+  <div class="credit"><span><b>Career Ladder Bands</b> · Development concept: <b>Abdulla A. B.</b> — Manufacturing Development and Resilience</span><span>© <span class="yr2"></span> Abdulla A. B. All rights reserved.</span></div>
+ </div>
+</section>
+
 <!-- NOW HIRING / RECRUITMENT & SELECTION PARTNERS -->
 <section class="view" id="viewHiring">
  <style>
@@ -783,7 +864,7 @@ footer a:hover{color:#fff}
  <div class="wrap">
   <div class="fgrid2">
    <div><b style="font-size:20px">JobBillboard.org</b><p style="margin:0">Bangladesh's simple job board. Find work, post jobs and hire on WhatsApp.</p><p style="margin:10px 0 0">WhatsApp: <span id="ftWa"></span></p></div>
-   <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#now-hiring" data-go="hiring">Companies hiring</a><a href="#career-guide" data-go="career">Career guide &amp; job alerts</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
+   <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#now-hiring" data-go="hiring">Companies hiring</a><a href="#career-ladder" data-go="ladder">Career Ladder</a><a href="#career-guide" data-go="career">Career guide &amp; job alerts</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
    <div><b>Employers</b><a href="#employers" data-go="employers">Employer home</a><a href="#post-job" data-go="post">Post a job</a><a href="#now-hiring" data-go="partner">Recruitment partner</a><a href="#people-guide" data-go="people">People management guide</a><a href="#employer-desk" data-go="desk">Employer desk</a><a href="#employer-plans" data-go="pricing">Plans (employers)</a></div>
    <div><b>Categories</b><div id="ftCats"></div><a href="#news" data-go="news" style="margin-top:8px;font-weight:700">News &amp; announcements</a></div>
    <div><b>Industries</b><div id="ftInd"></div></div>
@@ -795,7 +876,7 @@ footer a:hover{color:#fff}
     <span><small>Technology partner</small><b>Guulba</b></span><i>www.guulba.com ↗</i>
    </a>
   </div>
-  <div class="copy"><span>© <span id="yr"></span> JobBillboard.org</span><span>Job seekers never pay to apply</span></div>
+  <div class="copy"><span>© <span id="yr"></span> JobBillboard.org · Job seekers never pay to apply</span><span><a href="#career-ladder" data-go="ladder" style="display:inline;padding:0">Career Ladder Bands</a> © <span class="yr2"></span> Abdulla A. B. — Manufacturing Development and Resilience</span></div>
  </div>
 </footer>
 <a class="fab" id="fab" href="#" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
@@ -859,6 +940,21 @@ const avColor=s=>PALS[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%PALS.length];
 const initials=s=>s.replace(/\b(ltd|limited|co|company|the)\b\.?/gi,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 
 // ---------- data ----------
+/* Career Ladder Bands — development concept: Abdulla A. B. (Manufacturing Development and Resilience) */
+const LADDER=[
+ {band:'C-Level',name:'Executive leadership',exp:'22+',grades:[['C1','CXO','CHRO · CFO · COO · CMO · CTO · CSO',22,1],['C2','CEO / MD','President',25,1]]},
+ {band:'TLM',name:'Top level management',exp:'20–22',grades:[['E1','Deputy Director','Vice President',20,1],['E2','Director','Senior VP',21,1],['E3','Executive Director','Executive VP',22,1]]},
+ {band:'SLM',name:'Senior level management',exp:'14–19',grades:[['S1','Asst. General Manager','',14],['S2','Deputy General Manager','',15],['S3','General Manager','',16],['S4','Sr. General Manager','',18],['S5','Chief General Manager','',19]]},
+ {band:'MLM',name:'Mid level management',exp:'7–12',grades:[['M1','Asst. Manager','',7],['M2','Deputy Manager','',8],['M3','Manager','',10],['M4','Sr. Manager','',11],['M5','Chief Manager','',12]]},
+ {band:'EOO',name:'Officer level',exp:'1–5',grades:[['O1','Asst. Officer','',1],['O2','Jr. Officer','',2],['O3','Officer','',3],['O4','Sr. Officer','',5]]},
+ {band:'MDP',name:'Management development program',exp:'0–1',grades:[['T1','MTO','Management Trainee Officer',0]]}];
+const BANDC={'C-Level':'#0f1b2d','TLM':'#1d3557','SLM':'#2a5a7a','MLM':'#1d7a78','EOO':'#3aa39a','MDP':'#8fcfc8'};
+const GRADES={};LADDER.forEach(b=>b.grades.forEach(([code,title,alt,yrs,dir])=>GRADES[code]={code,title,alt,yrs,dir:!!dir,band:b.band}));
+const GRADE_RX=[[/\b(ceo|chief executive|managing director|president)\b/i,'C2'],[/\b(cxo|cfo|coo|chro|cmo|cto|cso|chief [a-z]+ officer)\b/i,'C1'],[/\bexecutive director\b/i,'E3'],[/\bdeputy director\b/i,'E1'],[/\bdirector\b/i,'E2'],
+ [/\bchief general manager\b/i,'S5'],[/\b(sr\.?|senior) general manager\b/i,'S4'],[/\b(deputy general manager|dgm)\b/i,'S2'],[/\b(assistant|asst\.?) general manager\b|\bagm\b/i,'S1'],[/\bgeneral manager\b|\bgm\b/i,'S3'],
+ [/\bchief manager\b/i,'M5'],[/\b(sr\.?|senior) manager\b/i,'M4'],[/\bdeputy manager\b/i,'M2'],[/\b(assistant|asst\.?) manager\b/i,'M1'],[/\bmanager\b/i,'M3'],
+ [/\b(sr\.?|senior) (officer|executive)\b/i,'O4'],[/\b(jr\.?|junior) (officer|executive)\b/i,'O2'],[/\b(assistant|asst\.?) officer\b/i,'O1'],[/\b(officer|executive)\b/i,'O3'],[/\b(management trainee|mto|trainee officer)\b/i,'T1']];
+const gradeCache={};function gradeOf(j){if(j.grade&&GRADES[j.grade])return GRADES[j.grade];if(j.id in gradeCache)return gradeCache[j.id];const m=GRADE_RX.find(([rx])=>rx.test(j.title));return gradeCache[j.id]=m?GRADES[m[1]]:null}
 const ALL=(window.JOBS||[]).filter(j=>SHOW_DEMO_JOBS||!j.demo);
 const PARTNERS=(window.PARTNERS||[]).filter(p=>SHOW_DEMO_JOBS||!p.demo);const PSET=new Set(PARTNERS.map(p=>p.name));
 const LIVE=ALL.filter(j=>pd(j.deadline)>=today());
@@ -892,14 +988,17 @@ if(!BB.length)$('#board').innerHTML='<div class="slide on"><span class="tag">You
 auto();
 
 // ---------- filters ----------
-const F={q:'',co:'',cat:new Set(),loc:new Set(),type:new Set(),lvl:new Set(),sal:0,age:0,saved:false};
+const F={q:'',co:'',band:new Set(),grade:'',cat:new Set(),loc:new Set(),type:new Set(),lvl:new Set(),sal:0,age:0,saved:false};
 const countBy=k=>LIVE.reduce((m,j)=>(m[j[k]]=(m[j[k]]||0)+1,m),{});
 const opts=(el,list,key,set)=>{const c=countBy(key);$(el).innerHTML=list.filter(v=>c[v]).map(v=>`<label><input type="checkbox" value="${esc(v)}"> ${esc(v)}<small>${c[v]}</small></label>`).join('')||'<span class="hint">None yet</span>';$(el).onchange=e=>{e.target.checked?set.add(e.target.value):set.delete(e.target.value);render()}};
+{const bc={};LIVE.forEach(j=>{const g=gradeOf(j);if(g)bc[g.band]=(bc[g.band]||0)+1});
+ $('#fBand').innerHTML=LADDER.map(b=>b.band).filter(b=>bc[b]).map(b=>`<label><input type="checkbox" value="${esc(b)}"> <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${BANDC[b]}"></span>${esc(b)}<small>${bc[b]}</small></label>`).join('')||'<span class="hint">Grades appear as jobs are posted</span>';
+ $('#fBand').onchange=e=>{e.target.checked?F.band.add(e.target.value):F.band.delete(e.target.value);render()}}
 opts('#fCat',CATS,'category',F.cat);opts('#fLoc',LOCS,'location',F.loc);opts('#fType',TYPES,'type',F.type);opts('#fLvl',LEVELS,'level',F.lvl);
 $('#hloc').innerHTML+=LOCS.map(l=>`<option>${esc(l)}</option>`).join('');
 const topCats=Object.entries(countBy('category')).sort((a,b)=>b[1]-a[1]).slice(0,6);
 $('#heroChips').innerHTML=topCats.map(([c,n])=>`<button class="chip" data-cat="${esc(c)}">${esc(c)} · ${n}</button>`).join('');
-const syncChecks=()=>{[['#fCat',F.cat],['#fLoc',F.loc],['#fType',F.type],['#fLvl',F.lvl]].forEach(([el,s])=>$$(el+' input').forEach(i=>i.checked=s.has(i.value)))};
+const syncChecks=()=>{$$('#fBand input').forEach(i=>i.checked=F.band.has(i.value));[['#fCat',F.cat],['#fLoc',F.loc],['#fType',F.type],['#fLvl',F.lvl]].forEach(([el,s])=>$$(el+' input').forEach(i=>i.checked=s.has(i.value)))};
 const pickCat=c=>{F.cat.clear();F.cat.add(c);F.saved=false;syncChecks();go('home');render();$('#jobs').scrollIntoView()};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c){e.preventDefault();pickCat(c.dataset.cat)}});
 $('#heroSearch').onsubmit=e=>{e.preventDefault();F.q=$('#hq').value.trim();$('#fq').value=F.q;F.loc.clear();if($('#hloc').value)F.loc.add($('#hloc').value);syncChecks();render();$('#jobs').scrollIntoView()};
@@ -907,11 +1006,11 @@ $('#fq').oninput=e=>{F.q=e.target.value.trim();render()};
 $('#fSal').oninput=e=>{F.sal=+e.target.value;$('#fSalV').textContent=F.sal?tk(F.sal)+'+':'Any';render()};
 $('#fAge').onchange=e=>{F.age=+e.target.value;render()};
 $('#sort').onchange=render;
-$('#clearF').onclick=()=>{F.q='';F.co='';[F.cat,F.loc,F.type,F.lvl].forEach(s=>s.clear());F.sal=0;F.age=0;F.saved=false;$('#fq').value=$('#hq').value='';$('#fSal').value=0;$('#fSalV').textContent='Any';$('#fAge').value=0;syncChecks();render()};
+$('#clearF').onclick=()=>{F.q='';F.co='';F.grade='';F.band.clear();[F.cat,F.loc,F.type,F.lvl].forEach(s=>s.clear());F.sal=0;F.age=0;F.saved=false;$('#fq').value=$('#hq').value='';$('#fSal').value=0;$('#fSalV').textContent='Any';$('#fAge').value=0;syncChecks();render()};
 $('#openF').onclick=()=>$('#rail').classList.add('open');$('#closeF').onclick=()=>$('#rail').classList.remove('open');
 
 function match(j){
- if(F.saved&&!saved.includes(j.id))return false;if(F.co&&j.company!==F.co)return false;
+ if(F.saved&&!saved.includes(j.id))return false;if(F.co&&j.company!==F.co)return false;const g=gradeOf(j);if(F.grade&&(!g||g.code!==F.grade))return false;if(F.band.size&&(!g||!F.band.has(g.band)))return false;
  if(F.q){const h=[j.title,j.company,j.category,j.location,j.area,j.summary,...(j.requirements||[])].join(' ').toLowerCase();if(!F.q.toLowerCase().split(/\s+/).every(w=>h.includes(w)))return false}
  if(F.cat.size&&!F.cat.has(j.category))return false;if(F.loc.size&&!F.loc.has(j.location))return false;
  if(F.type.size&&!F.type.has(j.type))return false;if(F.lvl.size&&!F.lvl.has(j.level))return false;
@@ -919,22 +1018,22 @@ function match(j){
  if(F.age&&days(today(),pd(j.posted))>F.age)return false;return true}
 const card=(j,pre)=>{const soon=days(pd(j.deadline),today())<=3;const sv=saved.includes(j.id);return `<article class="job${j.plan!=='basic'?' ft':''}" data-id="${esc(j.id)}" tabindex="0">
  <div class="av" style="background:${avColor(j.company)}">${esc(initials(j.company)||'J')}</div>
- <div><div class="badges">${j.plan==='premium'?'<span class="bdg r">Urgent hiring</span>':''}${j.plan!=='basic'?'<span class="bdg y">Featured</span>':''}${days(today(),pd(j.posted))<=1?'<span class="bdg">New</span>':''}${PSET.has(j.company)?'<span class="bdg">Talent partner</span>':''}${j.demo?'<span class="bdg d">Sample listing</span>':''}</div>
+ <div><div class="badges">${j.plan==='premium'?'<span class="bdg r">Urgent hiring</span>':''}${j.plan!=='basic'?'<span class="bdg y">Featured</span>':''}${days(today(),pd(j.posted))<=1?'<span class="bdg">New</span>':''}${PSET.has(j.company)?'<span class="bdg">Talent partner</span>':''}${(()=>{const g=gradeOf(j);return g?`<span class="bdg" style="background:${BANDC[g.band]};color:#fff" title="Career Ladder: ${esc(g.title)}">${esc(g.band)} · ${esc(g.code)}</span>`:''})()}${j.demo?'<span class="bdg d">Sample listing</span>':''}</div>
  <h3>${esc(j.title)}</h3><div class="co">${esc(j.company)}</div>
  <div class="tags"><span>📍 ${esc(j.area?j.area+', ':'')}${esc(j.location)}</span><span>💼 ${esc(j.type)}</span><span>⏱ ${esc(j.experience||'Any')}</span>${j.vacancies>1?`<span>👥 ${esc(j.vacancies)} vacancies</span>`:''}</div></div>
  <div class="jr"><span class="sal">${esc(salTxt(j))}</span><span class="dl${soon?' soon':''}">${esc(pre?'Preview':ago(j)+' · '+left(j))}</span>${pre?'':`<button class="save${sv?' on':''}" data-save="${esc(j.id)}" aria-label="${sv?'Remove from saved':'Save job'}" aria-pressed="${sv}">${sv?'♥':'♡'}</button>`}</div></article>`};
 function render(){
  const s=$('#sort').value;
  let L=LIVE.filter(match).sort((a,b)=>s==='dl'?pd(a.deadline)-pd(b.deadline):s==='sal'?(b.salaryMax||b.salaryMin||0)-(a.salaryMax||a.salaryMin||0):(rank[a.plan]-rank[b.plan])||(pd(b.posted)-pd(a.posted)));
- $('#lTitle').textContent=F.co?'Jobs at '+F.co:F.saved?'Saved jobs':F.cat.size===1?[...F.cat][0]+' jobs':'Latest jobs';
+ $('#lTitle').textContent=F.grade?GRADES[F.grade].title+' jobs ('+F.grade+')':F.co?'Jobs at '+F.co:F.saved?'Saved jobs':F.cat.size===1?[...F.cat][0]+' jobs':'Latest jobs';
  $('#lCount').textContent=L.length+' of '+LIVE.length+' jobs';
  $('#jobList').innerHTML=L.map(j=>card(j)).join('')||`<div class="empty"><h3>No jobs match yet</h3><p class="mut">${F.saved?'Tap ♡ on any job to save it here.':'Try fewer filters, or check back tomorrow — new jobs are posted daily.'}</p><button class="btn b-g" onclick="document.getElementById('clearF').click()">Clear filters</button></div>`;
- const chips=[];if(F.co)chips.push(['co',F.co]);if(F.q)chips.push(['q','“'+F.q+'”']);[['cat',F.cat],['loc',F.loc],['type',F.type],['lvl',F.lvl]].forEach(([k,set])=>set.forEach(v=>chips.push([k,v])));if(F.sal)chips.push(['sal',tk(F.sal)+'+']);if(F.saved)chips.push(['saved','Saved only']);
+ const chips=[];if(F.grade){const gg=GRADES[F.grade];chips.push(['grade',gg.code+' · '+gg.title])}if(F.co)chips.push(['co',F.co]);F.band.forEach(b=>chips.push(['band','Band '+b]));if(F.q)chips.push(['q','“'+F.q+'”']);[['cat',F.cat],['loc',F.loc],['type',F.type],['lvl',F.lvl]].forEach(([k,set])=>set.forEach(v=>chips.push([k,v])));if(F.sal)chips.push(['sal',tk(F.sal)+'+']);if(F.saved)chips.push(['saved','Saved only']);
  $('#activeF').innerHTML=chips.map(([k,v])=>`<button data-k="${k}" data-v="${esc(v)}">${esc(v)} ✕</button>`).join('');
  $('#demoNote').textContent=ALL.some(j=>j.demo)?'Listings marked “Sample listing” show how jobs appear. Real employer posts appear here as they are published.':'';
  $('#savedCnt').textContent=saved.length;
 }
-$('#activeF').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;if(k==='co'){F.co=''}else if(k==='q'){F.q='';$('#fq').value=''}else if(k==='sal'){F.sal=0;$('#fSal').value=0;$('#fSalV').textContent='Any'}else if(k==='saved')F.saved=false;else F[k].delete(v);syncChecks();render()};
+$('#activeF').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;if(k==='grade'){F.grade=''}else if(k==='band'){F.band.delete(v.replace('Band ',''));syncChecks()}else if(k==='co'){F.co=''}else if(k==='q'){F.q='';$('#fq').value=''}else if(k==='sal'){F.sal=0;$('#fSal').value=0;$('#fSalV').textContent='Any'}else if(k==='saved')F.saved=false;else F[k].delete(v);syncChecks();render()};
 $('#jobList').onclick=e=>{const sv=e.target.closest('[data-save]');if(sv){e.stopPropagation();toggleSave(sv.dataset.save);return}const c=e.target.closest('.job');if(c)openJob(c.dataset.id)};
 $('#jobList').onkeydown=e=>{if(e.key==='Enter'&&e.target.classList.contains('job'))openJob(e.target.dataset.id)};
 function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store.set('saved',saved);render();if(typeof drawRemind==='function')drawRemind();toast(saved.includes(id)?'Saved — find it under Saved':'Removed from saved')}
@@ -1018,6 +1117,20 @@ $('#tpForm').onsubmit=e=>{e.preventDefault();const v=id=>$('#t_'+id).value.trim(
  openUrl('https://wa.me/'+waNum(SITE_WA)+'?text='+encodeURIComponent(msg));toast('WhatsApp opened — tap Send to submit your request')};
 renderHiring();
 
+// ---------- career ladder ----------
+function drawLadder(){const yrs=+$('#myYrs').value;$('#myYrsV').textContent=yrs+(yrs===1?' yr':' yrs');
+ const cnt={};LIVE.forEach(j=>{const g=gradeOf(j);if(g)cnt[g.code]=(cnt[g.code]||0)+1});
+ const flat=LADDER.slice().reverse().flatMap(b=>b.grades.map(g=>g[0]));const elig=flat.filter(c=>GRADES[c].yrs<=yrs);const top=elig[elig.length-1];const next=flat[flat.indexOf(top)+1];
+ $('#lad').innerHTML=LADDER.map(b=>`<div class="lrow"><div class="lband" style="background:${BANDC[b.band]};${b.band==='MDP'?'color:#0f1b2d':''}"><div><b>${esc(b.band)}</b><br><span>${esc(b.name)}</span></div><span class="lexp-m" style="font-weight:900">${esc(b.exp)} yrs</span></div>
+  <div class="lexp">${esc(b.exp)}<small>years</small></div>
+  <div class="lgr">${b.grades.map(([c,t,alt,y,dir])=>{const n=cnt[c]||0;const st=c===next?'next':GRADES[c].yrs<=yrs?'ok':'dim';return `<button type="button" class="gc ${dir?'dir':''} ${st}" data-grade="${c}" aria-label="${esc(t)}, grade ${c}, from ${y} years, ${n} open jobs">${n?`<span class="jc">${n}</span>`:''}<b>${esc(t)}</b>${alt?`<i>${esc(alt)}</i>`:''}<small>${c} · ${y} yrs</small></button>`}).join('')}</div></div>`).join('');
+ const T=GRADES[top],N=next?GRADES[next]:null;
+ $('#myRes').innerHTML=`With <b>${yrs} year${yrs===1?'':'s'}</b> you are eligible up to <b>${esc(T.title)} (${T.code}, ${T.band})</b>.`+(N?` Next step: <b>${esc(N.title)} (${N.code})</b> from ${N.yrs} years — build skills and results to get there.`:' You are at the top of the ladder.')}
+$('#myYrs').oninput=()=>{drawLadder();store.set('yrs',+$('#myYrs').value)};
+{const y=store.get('yrs',null);if(y!==null)$('#myYrs').value=y}
+$('#lad').onclick=e=>{const b=e.target.closest('[data-grade]');if(!b)return;F.grade=b.dataset.grade;F.saved=false;go('home',true);setHash('');render();$('#jobs').scrollIntoView();if(!LIVE.some(j=>{const g=gradeOf(j);return g&&g.code===F.grade}))toast('No open jobs at this grade yet — set a WhatsApp job alert in the Career guide')};
+drawLadder();$$('.yr2').forEach(x=>x.textContent=new Date().getFullYear());
+
 // ---------- guides ----------
 const G=window.GUIDES||{career:[],people:[]};
 function drawGuide(list,box,toc,cls){$(box).innerHTML=list.map((g,i)=>`<article class="gcard ${cls}" id="g-${esc(g.id)}"><header><span class="gnum">${i+1}</span><div><h3>${esc(g.title)}</h3><div class="bn" lang="bn">${esc(g.bn||'')}</div></div></header>
@@ -1063,9 +1176,9 @@ drawRemind();
 // ---------- routing ----------
 let viewNow='home';
 const setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){location.hash=h}};
-const HASH={home:'',saved:'saved-jobs',post:'post-job',desk:'employer-desk',pricing:'employer-plans',hiring:'now-hiring',partner:'now-hiring',employers:'employers',career:'career-guide',people:'people-guide',news:'news'};
-const AUD={home:'seekers',saved:'seekers',career:'seekers',hiring:'seekers',post:'employers',desk:'employers',pricing:'employers',gate:'employers',employers:'employers',people:'employers',partner:'employers',news:'seekers'};
-const SUB={seekers:[['home','Find jobs'],['hiring','Companies hiring'],['career','Career guide & alerts'],['saved','Saved jobs'],['news','News']],
+const HASH={ladder:'career-ladder',home:'',saved:'saved-jobs',post:'post-job',desk:'employer-desk',pricing:'employer-plans',hiring:'now-hiring',partner:'now-hiring',employers:'employers',career:'career-guide',people:'people-guide',news:'news'};
+const AUD={ladder:'seekers',home:'seekers',saved:'seekers',career:'seekers',hiring:'seekers',post:'employers',desk:'employers',pricing:'employers',gate:'employers',employers:'employers',people:'employers',partner:'employers',news:'seekers'};
+const SUB={seekers:[['home','Find jobs'],['ladder','Career Ladder'],['hiring','Companies hiring'],['career','Career guide & alerts'],['saved','Saved jobs'],['news','News']],
  employers:[['employers','Employer home'],['post','Post a job'],['desk','Employer desk'],['partner','Recruitment partner'],['people','People guide'],['pricing','Plans & payment']]};
 let audNow='seekers';
 function drawSub(v){const a=AUD[v]||audNow;audNow=a;const el=$('#sub');el.className='sub '+a;
@@ -1074,10 +1187,10 @@ function drawSub(v){const a=AUD[v]||audNow;audNow=a;const el=$('#sub');el.classN
  $$('.links a').forEach(x=>x.classList.toggle('on',x.dataset.go===v||(x.dataset.aud===a&&!['hiring','news','saved','post'].includes(v))));
  const on=$('#subIn a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 function go(v,noScroll){
- $('#links').classList.remove('open');
+ $('#links').classList.remove('open');try{document.activeElement&&document.activeElement.blur()}catch(x){}
  const partner=v==='partner';if(partner)v='hiring';
  if((v==='post'||v==='desk'||v==='pricing')&&!isEmp()){gateNext=v;v='gate'}
- const map={post:'#viewPost',desk:'#viewDesk',gate:'#viewGate',pricing:'#viewPost',hiring:'#viewHiring',employers:'#viewEmp',career:'#viewCareer',people:'#viewPeople',news:'#viewNews'};
+ const map={ladder:'#viewLadder',post:'#viewPost',desk:'#viewDesk',gate:'#viewGate',pricing:'#viewPost',hiring:'#viewHiring',employers:'#viewEmp',career:'#viewCareer',people:'#viewPeople',news:'#viewNews'};
  $('#viewHome').style.display=(v in map)?'none':'';
  $('#pricing').classList.toggle('hidden',!(isEmp()&&(v==='post'||v==='pricing')));
  $$('.view').forEach(x=>x.classList.toggle('on','#'+x.id===map[v]));
