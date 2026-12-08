@@ -59,9 +59,26 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
 .links a:hover,.links a.on{background:var(--gd)}
 .links a.b-r,.links a.b-r.on,.links a.b-r:hover{background:var(--r);color:#fff}.links a.b-r:hover{background:#c92330}
+.aud-l{display:inline-flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}.dot.s{background:var(--g2)}.dot.e{background:#e0a400}
+.links a.aud-l.on{background:var(--gd)}
+.heart{font-size:17px}.heart .lbl{display:none;font-size:15px}@media(max-width:900px){.heart .lbl{display:inline}}
+.sub{position:sticky;top:66px;z-index:25;border-bottom:1px solid var(--ln);background:var(--card)}
+.sub .wrap{display:flex;align-items:center;gap:6px;min-height:52px;overflow-x:auto;scrollbar-width:none}
+.sub .wrap::-webkit-scrollbar{display:none}
+.sub .who{flex:none;display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;margin-right:6px}
+.sub.seekers .who{background:var(--gd);color:var(--g)}
+.sub.employers .who{background:#fff3c4;color:#5a4300}
+:root[data-theme=dark] .sub.seekers .who{color:#7fe0ae}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sub.seekers .who{color:#7fe0ae}}
+.sub a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:8px;color:var(--mut);white-space:nowrap}
+.sub a:hover{color:var(--ink);background:var(--gd)}
+.sub a.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--g)}
+.sub.employers a.on{box-shadow:inset 0 -3px 0 #e0a400}
+.sub .sw{margin-left:auto;color:var(--r)}
 .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--r);color:#fff;font-size:12px;margin-left:4px}
 .menu{display:none;margin-left:auto;background:none;border:1.5px solid var(--ln);border-radius:10px;width:46px;height:46px;cursor:pointer}
-@media(max-width:900px){.links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 16px 16px;border-bottom:1px solid var(--ln)}.links.open{display:flex}.menu{display:block}}
+@media(max-width:900px){.links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 16px 16px;border-bottom:1px solid var(--ln);box-shadow:0 20px 30px rgba(0,0,0,.12)}.links.open{display:flex}.menu{display:block}.sub{top:66px}}
 </style>
 <div class="top">Job seekers <b>never pay</b> · Apply on <b>WhatsApp</b> or <b>email</b> · Employers: post a job in 3 minutes</div>
 <header>
@@ -71,15 +88,17 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
    <span>Job<em>Billboard</em></span>
   </a>
   <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
-  <nav class="links" id="links">
-   <a href="#" data-go="home">Find jobs</a>
-   <a href="#now-hiring" data-go="hiring">Now Hiring</a>
-   <a href="#saved-jobs" data-go="saved">Saved<span class="cnt" id="savedCnt">0</span></a>
-   <a href="#employer-desk" data-go="desk">Employer desk</a>
+  <nav class="links" id="links" aria-label="Main">
+   <a href="#" data-go="home" data-aud="seekers" class="aud-l"><span class="dot s"></span>Job seekers</a>
+   <a href="#employers" data-go="employers" data-aud="employers" class="aud-l"><span class="dot e"></span>Employers</a>
+   <a href="#now-hiring" data-go="hiring">Companies hiring</a>
+   <a href="#news" data-go="news">News</a>
+   <a href="#saved-jobs" data-go="saved" class="heart" aria-label="Saved jobs">♥<span class="lbl"> Saved jobs</span><span class="cnt" id="savedCnt">0</span></a>
    <a class="btn b-r" href="#post-job" data-go="post" style="color:#fff">Post a job</a>
   </nav>
  </div>
 </header>
+<div class="sub seekers" id="sub"><div class="wrap" id="subIn"></div></div>
 
 <main id="viewHome">
 <style>
@@ -154,6 +173,38 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 @media(max-width:600px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="stats"><div class="wrap sgrid" id="stats"></div></div>
+<style>
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:clamp(28px,4vw,48px)}
+.door{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;border-radius:18px;padding:22px;text-decoration:none;border:2px solid transparent;transition:transform .2s,box-shadow .2s}
+.door:hover,.door:focus-visible{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.12)}
+.door.s{background:var(--gd);border-color:color-mix(in srgb,var(--g) 30%,transparent)}
+.door.e{background:#fff7d6;border-color:#f0d27a;color:#2b2100}
+:root[data-theme=dark] .door.e{background:#2b2410;color:#f3e6bf;border-color:#6b5414}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .door.e{background:#2b2410;color:#f3e6bf;border-color:#6b5414}}
+.door .ic{width:64px;height:64px;border-radius:16px;display:grid;place-items:center}
+.door.s .ic{background:var(--g)}.door.e .ic{background:#e0a400}
+.door small{display:block;font-weight:800;font-size:13px;opacity:.75}
+.door h3{font-size:24px;font-weight:900;margin:2px 0 6px}
+.door p{margin:0 0 10px;font-size:15px;opacity:.85}
+.door ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.door li{font-size:13px;font-weight:700;background:rgba(255,255,255,.7);border-radius:8px;padding:4px 10px}
+:root[data-theme=dark] .door li{background:rgba(255,255,255,.08)}
+.door .go{position:absolute;right:20px;top:20px;font-weight:900;font-size:22px}
+.remind{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff1f2;border:1.5px solid #f5b5bb;color:#5a1219;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+:root[data-theme=dark] .remind{background:#2a1215;border-color:#6b2a31;color:#f5c9cd}
+@media(max-width:760px){.doors{grid-template-columns:1fr}.door{grid-template-columns:48px minmax(0,1fr)}.door .ic{width:48px;height:48px}}
+</style>
+<div class="wrap">
+ <div class="doors" aria-label="Choose your path">
+  <a class="door s" href="#career-guide" data-go="career"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>
+   <span><small>I'm looking for a job</small><h3>Job seekers</h3><p>Search jobs, follow companies hiring, get WhatsApp job alerts and use the free Career Guide.</p>
+   <ul><li>Find jobs</li><li>Job alerts</li><li>CV &amp; interview tips</li><li>Always free</li></ul></span><span class="go" aria-hidden="true">→</span></a>
+  <a class="door e" href="#employers" data-go="employers"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
+   <span><small>I'm hiring</small><h3>Employers</h3><p>Post a job, manage applicants, take us on as your recruitment partner and use the People Management Guide.</p>
+   <ul><li>Post a job</li><li>Employer desk</li><li>Recruitment partner</li><li>People guide</li></ul></span><span class="go" aria-hidden="true">→</span></a>
+ </div>
+ <div class="remind hidden" id="remind" role="status"></div>
+</div>
 
 <style>
 .jgrid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
@@ -387,6 +438,140 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
  </div>
 </section>
 
+<!-- EMPLOYERS HUB -->
+<section class="view" id="viewEmp">
+ <style>
+ .eh{background:#1c1606;color:#fff8e1}
+ .eh .nh-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+ .eh h1{font-size:clamp(32px,4.4vw,50px);font-weight:900;letter-spacing:-.02em}
+ .eh h1 span{color:var(--y)}
+ .eh p{color:#e9dfbf;max-width:36em;font-size:17px;margin:12px 0 20px}
+ .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .tile{display:flex;flex-direction:column;gap:4px;background:#fff;color:#121614;border-radius:14px;padding:16px;text-decoration:none;border:2px solid transparent;transition:border-color .2s,transform .2s}
+ .tile:hover,.tile:focus-visible{border-color:var(--y);transform:translateY(-2px)}
+ .tile b{font-size:17px}.tile span{font-size:14px;color:#5b665f}
+ .tile i{font-style:normal;font-size:12px;font-weight:800;color:#8a5a00}
+ @media(max-width:560px){.tiles{grid-template-columns:1fr}}
+ </style>
+ <div class="eh"><div class="wrap nh-grid">
+  <div><span class="live" style="background:rgba(255,210,63,.15);border-color:rgba(255,210,63,.4)"><i style="background:var(--y);animation:none"></i> For employers &amp; recruiters</span>
+   <h1>Hire faster. <span>Manage people better.</span></h1>
+   <p>Post a job in three minutes, receive applications on WhatsApp and email, build an applicant database for every post — or hand us your whole hiring as your Recruitment &amp; Selection Partner.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-r" href="#post-job" data-go="post">Post a job</a><a class="btn" href="#now-hiring" data-go="partner" style="background:var(--y);color:#3a2c00">Become a talent partner</a></div></div>
+  <div class="tiles">
+   <a class="tile" href="#post-job" data-go="post"><i>Step 1</i><b>Post a job</b><span>Three steps with a live preview.</span></a>
+   <a class="tile" href="#employer-desk" data-go="desk"><i>Step 2</i><b>Employer desk</b><span>Applicant database for each job; export to Excel.</span></a>
+   <a class="tile" href="#now-hiring" data-go="partner"><i>Service</i><b>Recruitment partner</b><span>We run hiring from brief to day 90.</span></a>
+   <a class="tile" href="#people-guide" data-go="people"><i>Free guide</i><b>People management</b><span>Hire, pay, develop and keep people well.</span></a>
+  </div>
+ </div></div>
+ <div class="wrap band">
+  <h2>How hiring works on JobBillboard</h2>
+  <ol class="flow" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+   <li><b>Sign in to the Employer area</b><span>Company, contact, WhatsApp and company email. Plans and payment appear here.</span></li>
+   <li><b>Post your job</b><span>We check the payment and publish, usually within a few working hours.</span></li>
+   <li><b>Receive applications</b><span>Candidates apply to your WhatsApp and company email with your job reference.</span></li>
+   <li><b>Shortlist in the desk</b><span>Paste messages, set status, add notes and export to Excel.</span></li>
+  </ol>
+ </div>
+</section>
+
+<!-- GUIDE VIEWS -->
+<style>
+.gh{padding:clamp(28px,4vw,48px) 0;color:#fff}
+.gh.s{background:var(--g)}.gh.e{background:#1c1606}
+.gh h1{font-size:clamp(30px,4vw,46px);font-weight:900}
+.gh p{max-width:44em;margin:10px 0 0;font-size:17px;opacity:.9}
+.gh .bnl{font-family:"Hind Siliguri",sans-serif;opacity:.85;margin-top:6px;font-size:16px}
+.gtoc{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.gtoc a{color:inherit;text-decoration:none;font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px}
+.gtoc a:hover{background:rgba(255,255,255,.12)}
+.glayout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start}
+.gcards{display:grid;gap:14px}
+.gcard{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:22px;scroll-margin-top:140px}
+.gcard header{all:unset;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.gnum{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--g)}
+.gcard.e .gnum{background:#e0a400;color:#2b2100}
+.gcard h3{font-size:21px;font-weight:900}
+.gcard .bn{font-family:"Hind Siliguri",sans-serif;color:var(--mut);font-size:15px;margin-top:2px}
+.gcard .lead{margin:12px 0 8px;font-weight:600}
+.gcard ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.gtip{margin-top:12px;background:var(--gd);border-radius:10px;padding:10px 14px;font-size:15px}
+.gcard.e .gtip{background:#fff7d6;color:#2b2100}
+:root[data-theme=dark] .gcard.e .gtip{background:#2b2410;color:#f3e6bf}
+.side{position:sticky;top:140px;display:grid;gap:14px}
+.side .panel h3{font-size:18px;font-weight:900;margin-bottom:6px}
+.sal-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.sal-row b{white-space:nowrap}
+.sal-bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--gd);position:relative;overflow:hidden}
+.sal-bar i{position:absolute;top:0;bottom:0;background:var(--g);border-radius:3px}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ln);border-radius:999px;padding:5px 10px;font-size:13px;cursor:pointer;min-height:34px}
+.chk label:has(input:checked){border-color:var(--g);background:var(--gd)}
+.chk input{accent-color:var(--g)}
+.note{font-size:13px;color:var(--mut);border-left:3px solid var(--ln);padding-left:10px;margin-top:10px}
+@media(max-width:980px){.glayout{grid-template-columns:1fr}.side{position:static}}
+</style>
+<section class="view" id="viewCareer">
+ <div class="gh s"><div class="wrap"><h1>Career Guide</h1><div class="bnl">ক্যারিয়ার গাইড — চাকরিপ্রার্থীদের জন্য</div>
+  <p>Practical steps to get hired and grow, written for job seekers in Bangladesh. Free, always.</p><div class="gtoc" id="tocCareer"></div></div></div>
+ <div class="wrap band"><div class="glayout">
+  <div class="gcards" id="gCareer"></div>
+  <aside class="side">
+   <form class="panel" id="alertForm" novalidate>
+    <h3>Get WhatsApp job alerts</h3><p class="mut sm" style="margin:0 0 10px">Tell us what you want. We send matching new jobs to your WhatsApp. Free.</p>
+    <div class="field"><label class="req" for="al_name">Name</label><input id="al_name" maxlength="60"></div>
+    <div class="field" style="margin-top:10px"><label class="req" for="al_wa">WhatsApp number</label><input id="al_wa" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+    <div style="margin-top:10px"><b class="sm">Job categories</b><div class="chk" id="alCats" style="margin-top:6px"></div></div>
+    <div class="field" style="margin-top:10px"><label for="al_loc">Preferred location</label><select id="al_loc"></select></div>
+    <p class="hint" id="alErr" style="color:var(--r)"></p>
+    <button class="btn b-wa" type="submit" style="width:100%">Subscribe on WhatsApp</button>
+    <p class="hint" style="margin:8px 0 0">Reply STOP any time to unsubscribe.</p>
+   </form>
+   <div class="panel"><h3>Salary snapshot</h3><p class="mut sm" style="margin:0 0 6px">Monthly salary ranges in live JobBillboard posts, by category.</p><div id="salSnap"></div><p class="note" id="salNote"></p></div>
+  </aside>
+ </div></div>
+</section>
+<section class="view" id="viewPeople">
+ <div class="gh e"><div class="wrap"><h1>People Management Guide</h1><div class="bnl">জনবল ব্যবস্থাপনা গাইড — প্রতিষ্ঠানের জন্য</div>
+  <p>A practical checklist for owners, managers and HR teams: hire right, pay fairly, develop and keep good people.</p><div class="gtoc" id="tocPeople"></div></div></div>
+ <div class="wrap band"><div class="glayout">
+  <div class="gcards" id="gPeople"></div>
+  <aside class="side">
+   <div class="panel"><h3>Quick health check</h3><p class="mut sm" style="margin:0 0 10px">Tick what your organisation already does.</p><div id="hc" style="display:grid;gap:8px"></div>
+    <div style="margin-top:12px;font-weight:900;font-size:20px" id="hcScore"></div><div class="hint" id="hcMsg"></div></div>
+   <div class="panel"><h3>Need hiring help?</h3><p class="mut sm" style="margin:0 0 12px">Take JobBillboard on as your Recruitment &amp; Selection Partner.</p><a class="btn b-r" href="#now-hiring" data-go="partner" style="width:100%">Become a talent partner</a></div>
+   <p class="note">General guidance only, not legal advice. Check the latest Bangladesh Labour Act, Labour Rules and wage gazette for your sector.</p>
+  </aside>
+ </div></div>
+</section>
+
+<!-- NEWS -->
+<section class="view" id="viewNews">
+ <style>
+ .nwh{background:var(--card);border-bottom:1px solid var(--ln);padding:clamp(26px,4vw,44px) 0}
+ .nwh h1{font-size:clamp(30px,4vw,46px);font-weight:900}
+ .nchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ .nchips button{border:1.5px solid var(--ln);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+ .nchips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ .nlist{display:grid;gap:14px}
+ .nitem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px}
+ .nitem.pin{border:2px solid var(--r)}
+ .ndate{font-weight:900;font-size:15px}.ndate small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+ .ntype{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+ .t-Announcement{background:var(--gd);color:var(--g)}.t-Hiring{background:#e6efff;color:#1b3f8f}.t-Career{background:#efe6ff;color:#5a2d8e}.t-For{background:#fff3c4;color:#5a4300}.t-Safety{background:var(--r);color:#fff}
+ .nitem h3{font-size:20px;font-weight:900}
+ .nitem p{margin:6px 0 0}
+ .nitem details{border:0;padding:0}
+ .nitem details summary{color:var(--g);font-weight:800;font-size:14px;margin-top:8px}
+ :root[data-theme=dark] .nitem details summary{color:#7fe0ae}
+ @media(max-width:600px){.nitem{grid-template-columns:1fr;gap:6px}}
+ </style>
+ <div class="nwh"><div class="wrap"><h1>News &amp; announcements</h1><p class="mut" style="margin:8px 0 0">Updates from JobBillboard for job seekers and employers.</p>
+  <div class="nchips" id="nChips"></div></div></div>
+ <div class="wrap band"><div class="nlist" id="nList"></div></div>
+</section>
+
 <!-- NOW HIRING / RECRUITMENT & SELECTION PARTNERS -->
 <section class="view" id="viewHiring">
  <style>
@@ -597,9 +782,9 @@ footer a:hover{color:#fff}
  <div class="wrap">
   <div class="fgrid2">
    <div><b style="font-size:20px">JobBillboard.org</b><p style="margin:0">Bangladesh's simple job board. Find work, post jobs and hire on WhatsApp.</p><p style="margin:10px 0 0">WhatsApp: <span id="ftWa"></span></p></div>
-   <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#now-hiring" data-go="hiring">Now hiring companies</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
-   <div><b>Employers</b><a href="#now-hiring" data-go="hiring">Recruitment partners</a><a href="#post-job" data-go="post">Post a job</a><a href="#employer-desk" data-go="desk">Employer desk</a><a href="#employer-plans" data-go="pricing">Plans (employers)</a></div>
-   <div><b>Categories</b><div id="ftCats"></div></div>
+   <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#now-hiring" data-go="hiring">Companies hiring</a><a href="#career-guide" data-go="career">Career guide &amp; job alerts</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
+   <div><b>Employers</b><a href="#employers" data-go="employers">Employer home</a><a href="#post-job" data-go="post">Post a job</a><a href="#now-hiring" data-go="partner">Recruitment partner</a><a href="#people-guide" data-go="people">People management guide</a><a href="#employer-desk" data-go="desk">Employer desk</a><a href="#employer-plans" data-go="pricing">Plans (employers)</a></div>
+   <div><b>Categories</b><div id="ftCats"></div><a href="#news" data-go="news" style="margin-top:8px;font-weight:700">News &amp; announcements</a></div>
   </div>
   <div class="partner">
    <p>Built and run with applied AI by our technology partner.</p>
@@ -638,6 +823,8 @@ dialog::backdrop{background:rgba(5,20,13,.6)}
 
 <script src="jobs.js"></script>
 <script src="partners.js"></script>
+<script src="news.js"></script>
+<script src="guides.js"></script>
 <script>
 {
 /* ================= SETTINGS — edit these ================= */
@@ -748,7 +935,7 @@ function render(){
 $('#activeF').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;if(k==='co'){F.co=''}else if(k==='q'){F.q='';$('#fq').value=''}else if(k==='sal'){F.sal=0;$('#fSal').value=0;$('#fSalV').textContent='Any'}else if(k==='saved')F.saved=false;else F[k].delete(v);syncChecks();render()};
 $('#jobList').onclick=e=>{const sv=e.target.closest('[data-save]');if(sv){e.stopPropagation();toggleSave(sv.dataset.save);return}const c=e.target.closest('.job');if(c)openJob(c.dataset.id)};
 $('#jobList').onkeydown=e=>{if(e.key==='Enter'&&e.target.classList.contains('job'))openJob(e.target.dataset.id)};
-function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store.set('saved',saved);render();toast(saved.includes(id)?'Saved — find it under Saved':'Removed from saved')}
+function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store.set('saved',saved);render();if(typeof drawRemind==='function')drawRemind();toast(saved.includes(id)?'Saved — find it under Saved':'Removed from saved')}
 
 // ---------- job dialog + apply ----------
 const dlg=$('#dlg');let cur=null;
@@ -824,24 +1011,78 @@ $('#tpForm').onsubmit=e=>{e.preventDefault();const v=id=>$('#t_'+id).value.trim(
  openUrl('https://wa.me/'+waNum(SITE_WA)+'?text='+encodeURIComponent(msg));toast('WhatsApp opened — tap Send to submit your request')};
 renderHiring();
 
+// ---------- guides ----------
+const G=window.GUIDES||{career:[],people:[]};
+function drawGuide(list,box,toc,cls){$(box).innerHTML=list.map((g,i)=>`<article class="gcard ${cls}" id="g-${esc(g.id)}"><header><span class="gnum">${i+1}</span><div><h3>${esc(g.title)}</h3><div class="bn" lang="bn">${esc(g.bn||'')}</div></div></header>
+ <p class="lead">${esc(g.lead)}</p><ul>${g.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${g.tip?`<div class="gtip"><b>Tip:</b> ${esc(g.tip)}</div>`:''}${g.link?`<p style="margin:12px 0 0"><a href="${esc(g.link.href)}" target="_blank" rel="noopener" style="font-weight:800">${esc(g.link.text)} ↗</a></p>`:''}</article>`).join('');
+ $(toc).innerHTML=list.map((g,i)=>`<a href="#" data-jump="g-${esc(g.id)}">${i+1}. ${esc(g.title)}</a>`).join('')}
+drawGuide(G.career,'#gCareer','#tocCareer','s');drawGuide(G.people,'#gPeople','#tocPeople','e');
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:'smooth'})});
+// health check
+const HC=['Appointment letter & ID card for every employee','Wages paid on time with clear payslips','Same interview questions & scorecard for every candidate','30-60-90 day onboarding plan','Monthly one-to-one feedback','Participation & safety committees active','Grievance & anti-harassment process','Exit interviews reviewed every quarter'];
+const hcSaved=store.get('hc',[]);
+$('#hc').innerHTML=HC.map((t,i)=>`<label style="display:flex;gap:10px;font-size:14px;cursor:pointer"><input type="checkbox" data-hc="${i}" ${hcSaved.includes(i)?'checked':''} style="width:18px;height:18px;accent-color:#e0a400;flex:none;margin-top:2px"> ${esc(t)}</label>`).join('');
+function hcDraw(){const n=$$('#hc input:checked').length;$('#hcScore').textContent=n+' / '+HC.length;$('#hcMsg').textContent=n>=7?'Strong foundations — keep reviewing every quarter.':n>=4?'Good start — pick the next two gaps to close this quarter.':'Start with pay, paperwork and safety — they protect everyone.';store.set('hc',$$('#hc input:checked').map(x=>+x.dataset.hc))}
+$('#hc').onchange=hcDraw;hcDraw();
+// job alerts
+$('#alCats').innerHTML=CATS.slice(0,10).map(c=>`<label><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label>`).join('');
+$('#al_loc').innerHTML='<option value="">Any location</option>'+LOCS.map(l=>`<option>${esc(l)}</option>`).join('');
+{const me=store.get('me',{});if(me.name)$('#al_name').value=me.name;if(me.phone)$('#al_wa').value=me.phone}
+$('#alertForm').onsubmit=e=>{e.preventDefault();const n=$('#al_name').value.trim(),w=$('#al_wa').value.trim(),cs=$$('#alCats input:checked').map(x=>x.value),l=$('#al_loc').value;const bad=[];
+ if(!n)bad.push('name');if(!okBD(w))bad.push('WhatsApp number');if(!cs.length)bad.push('at least one category');
+ $('#al_name').classList.toggle('err',!n);$('#al_wa').classList.toggle('err',!okBD(w));
+ if(bad.length){$('#alErr').textContent='Please add: '+bad.join(', ');return}$('#alErr').textContent='';
+ openUrl('https://wa.me/'+waNum(SITE_WA)+'?text='+encodeURIComponent(['*JOB ALERT — subscribe*','Name: '+n,'WhatsApp: '+w,'Categories: '+cs.join(', '),'Location: '+(l||'Any'),'via jobbillboard.org'].join('\n')));toast('WhatsApp opened — tap Send to subscribe')};
+// salary snapshot
+{const by={};LIVE.forEach(j=>{const lo=j.salaryMin||j.salaryMax,hi=j.salaryMax||j.salaryMin;if(!lo)return;(by[j.category]=by[j.category]||[]).push([lo,hi])});
+ const rows=Object.entries(by).map(([c,a])=>[c,Math.min(...a.map(x=>x[0])),Math.max(...a.map(x=>x[1])),a.length]).sort((a,b)=>b[2]-a[2]);
+ const top=Math.max(1,...rows.map(r=>r[2]));
+ $('#salSnap').innerHTML=rows.map(([c,lo,hi,n])=>`<div class="sal-row"><span>${esc(c)}</span><b>${tk(lo)}–${Number(hi).toLocaleString('en-IN')}</b><span class="sal-bar"><i style="left:${lo/top*100}%;right:${100-hi/top*100}%"></i></span></div>`).join('')||'<p class="hint">Salary data appears as jobs are posted.</p>';
+ $('#salNote').textContent=(LIVE.some(j=>j.demo)?'Includes sample listings. ':'')+'Based on '+LIVE.filter(j=>j.salaryMin||j.salaryMax).length+' live posts; ranges are what employers advertise.'}
+// news
+const NEWS=(window.NEWS||[]).slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.date>a.date?1:-1));let nType='All';
+const nTypes=['All',...new Set(NEWS.map(n=>n.type))];
+function drawNews(){$('#nChips').innerHTML=nTypes.map(t=>`<button class="${t===nType?'on':''}" data-nt="${esc(t)}">${esc(t)}</button>`).join('');
+ $('#nList').innerHTML=NEWS.filter(n=>nType==='All'||n.type===nType).map(n=>{const d=pd(n.date);return `<article class="nitem${n.pin?' pin':''}" id="news-${esc(n.id)}"><div class="ndate">${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}<small>${d.getFullYear()}${n.pin?' · pinned':''}</small></div>
+ <div><span class="ntype t-${esc(n.type.split(' ')[0])}">${esc(n.type)}</span><span class="hint" style="margin-left:8px">${n.for==='seekers'?'For job seekers':n.for==='employers'?'For employers':'For everyone'}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p>
+ ${n.body&&n.body.length?`<details><summary>Read more</summary>${n.body.map(p=>`<p>${esc(p)}</p>`).join('')}</details>`:''}</div></article>`}).join('')||'<div class="empty"><h3>No news in this category yet</h3></div>'}
+$('#nChips').onclick=e=>{const b=e.target.closest('[data-nt]');if(b){nType=b.dataset.nt;drawNews()}};drawNews();
+// saved-job deadline reminder
+function drawRemind(){const soon=LIVE.filter(j=>saved.includes(j.id)&&days(pd(j.deadline),today())<=3);const r=$('#remind');
+ if(!soon.length){r.classList.add('hidden');return}r.classList.remove('hidden');
+ r.innerHTML=`<span>⏰ <b>${soon.length} saved job${soon.length>1?'s':''} closing soon:</b> ${soon.slice(0,2).map(j=>esc(j.title)+' ('+esc(left(j))+')').join(', ')}</span><a class="btn b-r" href="#saved-jobs" data-go="saved" style="min-height:40px">Apply now</a>`}
+drawRemind();
+
 // ---------- routing ----------
 let viewNow='home';
 const setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){location.hash=h}};
+const HASH={home:'',saved:'saved-jobs',post:'post-job',desk:'employer-desk',pricing:'employer-plans',hiring:'now-hiring',partner:'now-hiring',employers:'employers',career:'career-guide',people:'people-guide',news:'news'};
+const AUD={home:'seekers',saved:'seekers',career:'seekers',hiring:'seekers',post:'employers',desk:'employers',pricing:'employers',gate:'employers',employers:'employers',people:'employers',partner:'employers',news:'seekers'};
+const SUB={seekers:[['home','Find jobs'],['hiring','Companies hiring'],['career','Career guide & alerts'],['saved','Saved jobs'],['news','News']],
+ employers:[['employers','Employer home'],['post','Post a job'],['desk','Employer desk'],['partner','Recruitment partner'],['people','People guide'],['pricing','Plans & payment']]};
+let audNow='seekers';
+function drawSub(v){const a=AUD[v]||audNow;audNow=a;const el=$('#sub');el.className='sub '+a;
+ $('#subIn').innerHTML=`<span class="who"><span class="dot ${a==='seekers'?'s':'e'}"></span>${a==='seekers'?'Job seekers':'Employers'}</span>`+SUB[a].map(([k,t])=>`<a href="#${HASH[k]}" data-go="${k}" class="${(k===v||(v==='gate'&&k===gateNext)||(v==='hiring'&&k==='partner'&&false))?'on':''}">${t}</a>`).join('')+
+ (a==='seekers'?'<a class="sw" href="#employers" data-go="employers">I\'m hiring →</a>':'<a class="sw" href="#" data-go="home">Looking for a job? →</a>');
+ $$('.links a').forEach(x=>x.classList.toggle('on',x.dataset.go===v||(x.dataset.aud===a&&!['hiring','news','saved','post'].includes(v))));
+ const on=$('#subIn a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 function go(v,noScroll){
  $('#links').classList.remove('open');
+ const partner=v==='partner';if(partner)v='hiring';
  if((v==='post'||v==='desk'||v==='pricing')&&!isEmp()){gateNext=v;v='gate'}
- const map={post:'#viewPost',desk:'#viewDesk',gate:'#viewGate',pricing:'#viewPost',hiring:'#viewHiring'};
+ const map={post:'#viewPost',desk:'#viewDesk',gate:'#viewGate',pricing:'#viewPost',hiring:'#viewHiring',employers:'#viewEmp',career:'#viewCareer',people:'#viewPeople',news:'#viewNews'};
  $('#viewHome').style.display=(v in map)?'none':'';
  $('#pricing').classList.toggle('hidden',!(isEmp()&&(v==='post'||v==='pricing')));
  $$('.view').forEach(x=>x.classList.toggle('on','#'+x.id===map[v]));
- $$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.go===v||(v==='gate'&&a.dataset.go===gateNext)));
+ drawSub(partner?'partner':v);
  if(v==='saved'){F.saved=true;render()}
  viewNow=v==='saved'?'home':v;
  if(noScroll)return;
- if(v==='pricing')$('#pricing').scrollIntoView();else if(v==='saved')$('#jobs').scrollIntoView();else window.scrollTo(0,0);
+ if(partner)$('#becomePartner').scrollIntoView();else if(v==='pricing')$('#pricing').scrollIntoView();else if(v==='saved')$('#jobs').scrollIntoView();else window.scrollTo(0,0);
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const v=a.dataset.go;go(v);setHash({post:'post-job',desk:'employer-desk',pricing:'employer-plans',saved:'saved-jobs',hiring:'now-hiring'}[v]||'');if(v==='home'){F.saved=false;render()}});
-function route(){const h=location.hash.slice(1);if(h==='post-job')go('post');else if(h==='employer-desk')go('desk');else if(h==='employer-plans'||h==='pricing')go('pricing');else if(h==='saved-jobs')go('saved');else if(h==='now-hiring')go('hiring');else if(h.startsWith('job-')){go('home',true);openJob(h.slice(4))}else go('home',true)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const v=a.dataset.go;if(v==='home'||v==='saved'){F.saved=false;}go(v);setHash(HASH[v]||'');if(v==='home')render()});
+function route(){const h=location.hash.slice(1);const k=Object.keys(HASH).find(x=>HASH[x]===h&&x!=='partner');
+ if(h==='pricing')go('pricing');else if(h.startsWith('job-')){go('home',true);openJob(h.slice(4))}else if(k&&k!=='home')go(k);else go('home',true)}
 window.addEventListener('hashchange',route);
 
 // ---------- employer area ----------
