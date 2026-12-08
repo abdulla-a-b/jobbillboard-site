@@ -73,6 +73,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
   <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
   <nav class="links" id="links">
    <a href="#" data-go="home">Find jobs</a>
+   <a href="#now-hiring" data-go="hiring">Now Hiring</a>
    <a href="#saved-jobs" data-go="saved">Saved<span class="cnt" id="savedCnt">0</span></a>
    <a href="#employer-desk" data-go="desk">Employer desk</a>
    <a class="btn b-r" href="#post-job" data-go="post" style="color:#fff">Post a job</a>
@@ -386,6 +387,112 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
  </div>
 </section>
 
+<!-- NOW HIRING / RECRUITMENT & SELECTION PARTNERS -->
+<section class="view" id="viewHiring">
+ <style>
+ .nh-head{background:var(--g);color:#fff;position:relative;overflow:hidden}
+ .nh-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center;padding:clamp(30px,4.5vw,56px) 0}
+ .nh-head h1{font-size:clamp(32px,4.4vw,50px);font-weight:900;letter-spacing:-.02em}
+ .nh-head h1 span{color:var(--y)}
+ .nh-head p{color:#d6ece0;max-width:36em;margin:12px 0 0;font-size:17px}
+ .live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;margin-bottom:14px}
+ .live i{width:10px;height:10px;border-radius:50%;background:#4be38f;box-shadow:0 0 0 0 rgba(75,227,143,.7);animation:pulse 1.8s infinite}
+ @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(75,227,143,0)}100%{box-shadow:0 0 0 0 rgba(75,227,143,0)}}
+ .nh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .nh-stats div{background:#fff;color:#121614;border-radius:14px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+ .nh-stats b{display:block;font-size:30px;font-weight:900;color:var(--g);line-height:1.1}
+ .nh-stats span{font-size:13px;color:#5b665f}
+ .cos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:20px}
+ .co-card{background:var(--card);border:1.5px solid var(--ln);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+ .co-card:hover{border-color:var(--g);transform:translateY(-2px)}
+ .co-top{display:flex;gap:12px;align-items:center}
+ .co-top h3{font-size:18px;font-weight:800}
+ .co-top .mut{font-size:14px}
+ .roles{display:flex;flex-wrap:wrap;gap:6px}
+ .roles span{background:var(--gd);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700}
+ .co-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--ln)}
+ .co-foot b{font-size:15px}
+ .pbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px;background:#121614;color:var(--y)}
+ :root[data-theme=dark] .pbadge{background:var(--y);color:#121614}
+ .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+ .svc div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px}
+ .svc b{display:block;font-size:16px;margin-bottom:4px}
+ .svc span{font-size:14px;color:var(--mut)}
+ .flow{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:f}
+ .flow li{position:relative;padding:44px 10px 0;counter-increment:f;font-size:14px}
+ .flow li::before{content:counter(f);position:absolute;top:0;left:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff;font-weight:900;z-index:1}
+ .flow li::after{content:"";position:absolute;top:16px;left:44px;right:0;height:2px;background:var(--ln)}
+ .flow li:last-child::after{display:none}
+ .flow b{display:block;font-size:15px;margin-bottom:2px}
+ .flow span{color:var(--mut)}
+ .partner-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start;margin-top:22px}
+ .why{background:var(--g);color:#fff;border-radius:16px;padding:24px}
+ .why h3{font-size:22px;font-weight:900;margin-bottom:12px}
+ .why ul{margin:0;padding-left:18px;display:grid;gap:8px;color:#e3f1e9}
+ @media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.flow li:nth-child(3)::after{display:none}}
+ @media(max-width:820px){.nh-grid,.partner-form{grid-template-columns:1fr}}
+ @media(max-width:520px){.svc{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow li::after{display:none}.nh-stats b{font-size:24px}}
+ </style>
+ <div class="nh-head"><div class="wrap nh-grid">
+  <div><span class="live"><i></i> Now Hiring</span>
+   <h1>Companies hiring now — <span>through JobBillboard.</span></h1>
+   <p>Our Recruitment &amp; Selection Partners trust JobBillboard with their talent acquisition. See who is hiring, explore their open roles and apply free on WhatsApp or email.</p></div>
+  <div class="nh-stats" id="nhStats"></div>
+ </div></div>
+
+ <div class="wrap band">
+  <div class="lhead"><div><h2>Now hiring</h2><div class="mut sm" id="nhCount"></div></div>
+   <input id="nhQ" type="search" placeholder="Search company or industry" aria-label="Search companies" style="min-height:44px;border:1.5px solid var(--ln);border-radius:10px;padding:0 12px;background:var(--card);flex:0 1 300px"></div>
+  <div class="cos" id="cos"></div>
+  <p class="hint" id="nhDemo" style="margin-top:12px"></p>
+ </div>
+
+ <div class="band" style="background:var(--card);border-block:1px solid var(--ln)"><div class="wrap">
+  <h2>Your Recruitment &amp; Selection Partner</h2>
+  <p class="mut" style="max-width:46em">Hand us the hiring. We run talent acquisition for your company from job brief to day 90, for one role or one hundred, so your managers can keep running the business.</p>
+  <div class="svc">
+   <div><b>Mass hiring</b><span>Operators, helpers and line workers for new lines, peak seasons and expansions.</span></div>
+   <div><b>Line management</b><span>Supervisors, line chiefs, QC and technicians, screened for skills on the floor.</span></div>
+   <div><b>Management &amp; executive</b><span>Managers and heads of HR, production, merchandising, finance and IT.</span></div>
+   <div><b>Campus &amp; graduates</b><span>Fresh graduates and interns from universities, diplomas and technical institutes.</span></div>
+  </div>
+  <ol class="flow">
+   <li><b>Workforce brief</b><span>Roles, headcount, JD and salary band.</span></li>
+   <li><b>Sourcing</b><span>JobBillboard, groups, referrals and our talent pool.</span></li>
+   <li><b>Screening</b><span>CV review and phone screening to your criteria.</span></li>
+   <li><b>Assessment</b><span>Skill tests and structured interviews.</span></li>
+   <li><b>Selection &amp; offer</b><span>Shortlist report, references and offer support.</span></li>
+   <li><b>Onboarding</b><span>Joining follow-up and a 90-day check-in.</span></li>
+  </ol>
+ </div></div>
+
+ <div class="wrap band" id="becomePartner">
+  <h2>Become a talent partner</h2>
+  <div class="partner-form">
+   <div class="why"><h3>Why companies partner with us</h3><ul>
+    <li>One WhatsApp contact for all your hiring.</li>
+    <li>Your company featured on the Now Hiring page.</li>
+    <li>Every applicant tracked in your Employer desk database.</li>
+    <li>Shortlists in days, built on manufacturing and industry know-how.</li>
+    <li>Fees and terms are shared privately with employers only.</li>
+   </ul></div>
+   <form class="panel" id="tpForm" novalidate><div class="fgrid">
+    <div class="field full"><label class="req" for="t_company">Company name</label><input id="t_company" maxlength="80"></div>
+    <div class="field"><label class="req" for="t_contact">Contact person &amp; designation</label><input id="t_contact" maxlength="60"></div>
+    <div class="field"><label class="req" for="t_wa">WhatsApp number</label><input id="t_wa" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+    <div class="field"><label class="req" for="t_email">Company email</label><input id="t_email" type="email" placeholder="hr@yourcompany.com"></div>
+    <div class="field"><label for="t_ind">Industry</label><select id="t_ind"></select></div>
+    <div class="field full"><label class="req" for="t_roles">Roles you need</label><textarea id="t_roles" placeholder="e.g. 40 sewing operators, 4 line chiefs, 1 HR manager"></textarea></div>
+    <div class="field"><label for="t_size">Total headcount needed</label><input id="t_size" type="number" min="1" placeholder="e.g. 45"></div>
+    <div class="field"><label for="t_when">Needed by</label><select id="t_when"><option>Within 2 weeks</option><option>Within 1 month</option><option>Within 3 months</option><option>Ongoing hiring</option></select></div>
+   </div>
+   <p class="hint" id="tErr" style="color:var(--r)"></p>
+   <button class="btn b-wa" type="submit" style="width:100%">Send partnership request on WhatsApp</button>
+   <p class="hint" style="text-align:center;margin:10px 0 0">We reply with a hiring plan and terms, usually the same working day.</p></form>
+  </div>
+ </div>
+</section>
+
 <!-- EMPLOYER GATE -->
 <section class="view" id="viewGate">
  <style>
@@ -490,8 +597,8 @@ footer a:hover{color:#fff}
  <div class="wrap">
   <div class="fgrid2">
    <div><b style="font-size:20px">JobBillboard.org</b><p style="margin:0">Bangladesh's simple job board. Find work, post jobs and hire on WhatsApp.</p><p style="margin:10px 0 0">WhatsApp: <span id="ftWa"></span></p></div>
-   <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
-   <div><b>Employers</b><a href="#post-job" data-go="post">Post a job</a><a href="#employer-desk" data-go="desk">Employer desk</a><a href="#employer-plans" data-go="pricing">Plans (employers)</a></div>
+   <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#now-hiring" data-go="hiring">Now hiring companies</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
+   <div><b>Employers</b><a href="#now-hiring" data-go="hiring">Recruitment partners</a><a href="#post-job" data-go="post">Post a job</a><a href="#employer-desk" data-go="desk">Employer desk</a><a href="#employer-plans" data-go="pricing">Plans (employers)</a></div>
    <div><b>Categories</b><div id="ftCats"></div></div>
   </div>
   <div class="partner">
@@ -530,6 +637,7 @@ dialog::backdrop{background:rgba(5,20,13,.6)}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="jobs.js"></script>
+<script src="partners.js"></script>
 <script>
 {
 /* ================= SETTINGS — edit these ================= */
@@ -544,6 +652,7 @@ const INDUSTRIES=['Garments / RMG','Textile','Footwear','Packaging','Pharmaceuti
 /* ========================================================== */
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fill2=(el,a)=>{document.querySelector(el).innerHTML=a.map(x=>`<option>${String(x).replace(/[&<>]/g,'')}</option>`).join('')};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tk=n=>'৳'+Number(n||0).toLocaleString('en-IN');
 const waNum=n=>{let d=String(n||'').replace(/\D/g,'');if(d.startsWith('0'))d='88'+d;return d};
@@ -562,6 +671,7 @@ const initials=s=>s.replace(/\b(ltd|limited|co|company|the)\b\.?/gi,'').trim().s
 
 // ---------- data ----------
 const ALL=(window.JOBS||[]).filter(j=>SHOW_DEMO_JOBS||!j.demo);
+const PARTNERS=(window.PARTNERS||[]).filter(p=>SHOW_DEMO_JOBS||!p.demo);const PSET=new Set(PARTNERS.map(p=>p.name));
 const LIVE=ALL.filter(j=>pd(j.deadline)>=today());
 const rank={premium:0,featured:1,basic:2};
 const salTxt=j=>j.salaryMin?(tk(j.salaryMin)+(j.salaryMax&&j.salaryMax!=j.salaryMin?'–'+Number(j.salaryMax).toLocaleString('en-IN'):''))+(j.negotiable?' · neg.':''):'Negotiable';
@@ -593,7 +703,7 @@ if(!BB.length)$('#board').innerHTML='<div class="slide on"><span class="tag">You
 auto();
 
 // ---------- filters ----------
-const F={q:'',cat:new Set(),loc:new Set(),type:new Set(),lvl:new Set(),sal:0,age:0,saved:false};
+const F={q:'',co:'',cat:new Set(),loc:new Set(),type:new Set(),lvl:new Set(),sal:0,age:0,saved:false};
 const countBy=k=>LIVE.reduce((m,j)=>(m[j[k]]=(m[j[k]]||0)+1,m),{});
 const opts=(el,list,key,set)=>{const c=countBy(key);$(el).innerHTML=list.filter(v=>c[v]).map(v=>`<label><input type="checkbox" value="${esc(v)}"> ${esc(v)}<small>${c[v]}</small></label>`).join('')||'<span class="hint">None yet</span>';$(el).onchange=e=>{e.target.checked?set.add(e.target.value):set.delete(e.target.value);render()}};
 opts('#fCat',CATS,'category',F.cat);opts('#fLoc',LOCS,'location',F.loc);opts('#fType',TYPES,'type',F.type);opts('#fLvl',LEVELS,'level',F.lvl);
@@ -608,11 +718,11 @@ $('#fq').oninput=e=>{F.q=e.target.value.trim();render()};
 $('#fSal').oninput=e=>{F.sal=+e.target.value;$('#fSalV').textContent=F.sal?tk(F.sal)+'+':'Any';render()};
 $('#fAge').onchange=e=>{F.age=+e.target.value;render()};
 $('#sort').onchange=render;
-$('#clearF').onclick=()=>{F.q='';[F.cat,F.loc,F.type,F.lvl].forEach(s=>s.clear());F.sal=0;F.age=0;F.saved=false;$('#fq').value=$('#hq').value='';$('#fSal').value=0;$('#fSalV').textContent='Any';$('#fAge').value=0;syncChecks();render()};
+$('#clearF').onclick=()=>{F.q='';F.co='';[F.cat,F.loc,F.type,F.lvl].forEach(s=>s.clear());F.sal=0;F.age=0;F.saved=false;$('#fq').value=$('#hq').value='';$('#fSal').value=0;$('#fSalV').textContent='Any';$('#fAge').value=0;syncChecks();render()};
 $('#openF').onclick=()=>$('#rail').classList.add('open');$('#closeF').onclick=()=>$('#rail').classList.remove('open');
 
 function match(j){
- if(F.saved&&!saved.includes(j.id))return false;
+ if(F.saved&&!saved.includes(j.id))return false;if(F.co&&j.company!==F.co)return false;
  if(F.q){const h=[j.title,j.company,j.category,j.location,j.area,j.summary,...(j.requirements||[])].join(' ').toLowerCase();if(!F.q.toLowerCase().split(/\s+/).every(w=>h.includes(w)))return false}
  if(F.cat.size&&!F.cat.has(j.category))return false;if(F.loc.size&&!F.loc.has(j.location))return false;
  if(F.type.size&&!F.type.has(j.type))return false;if(F.lvl.size&&!F.lvl.has(j.level))return false;
@@ -620,22 +730,22 @@ function match(j){
  if(F.age&&days(today(),pd(j.posted))>F.age)return false;return true}
 const card=(j,pre)=>{const soon=days(pd(j.deadline),today())<=3;const sv=saved.includes(j.id);return `<article class="job${j.plan!=='basic'?' ft':''}" data-id="${esc(j.id)}" tabindex="0">
  <div class="av" style="background:${avColor(j.company)}">${esc(initials(j.company)||'J')}</div>
- <div><div class="badges">${j.plan==='premium'?'<span class="bdg r">Urgent hiring</span>':''}${j.plan!=='basic'?'<span class="bdg y">Featured</span>':''}${days(today(),pd(j.posted))<=1?'<span class="bdg">New</span>':''}${j.demo?'<span class="bdg d">Sample listing</span>':''}</div>
+ <div><div class="badges">${j.plan==='premium'?'<span class="bdg r">Urgent hiring</span>':''}${j.plan!=='basic'?'<span class="bdg y">Featured</span>':''}${days(today(),pd(j.posted))<=1?'<span class="bdg">New</span>':''}${PSET.has(j.company)?'<span class="bdg">Talent partner</span>':''}${j.demo?'<span class="bdg d">Sample listing</span>':''}</div>
  <h3>${esc(j.title)}</h3><div class="co">${esc(j.company)}</div>
  <div class="tags"><span>📍 ${esc(j.area?j.area+', ':'')}${esc(j.location)}</span><span>💼 ${esc(j.type)}</span><span>⏱ ${esc(j.experience||'Any')}</span>${j.vacancies>1?`<span>👥 ${esc(j.vacancies)} vacancies</span>`:''}</div></div>
  <div class="jr"><span class="sal">${esc(salTxt(j))}</span><span class="dl${soon?' soon':''}">${esc(pre?'Preview':ago(j)+' · '+left(j))}</span>${pre?'':`<button class="save${sv?' on':''}" data-save="${esc(j.id)}" aria-label="${sv?'Remove from saved':'Save job'}" aria-pressed="${sv}">${sv?'♥':'♡'}</button>`}</div></article>`};
 function render(){
  const s=$('#sort').value;
  let L=LIVE.filter(match).sort((a,b)=>s==='dl'?pd(a.deadline)-pd(b.deadline):s==='sal'?(b.salaryMax||b.salaryMin||0)-(a.salaryMax||a.salaryMin||0):(rank[a.plan]-rank[b.plan])||(pd(b.posted)-pd(a.posted)));
- $('#lTitle').textContent=F.saved?'Saved jobs':F.cat.size===1?[...F.cat][0]+' jobs':'Latest jobs';
+ $('#lTitle').textContent=F.co?'Jobs at '+F.co:F.saved?'Saved jobs':F.cat.size===1?[...F.cat][0]+' jobs':'Latest jobs';
  $('#lCount').textContent=L.length+' of '+LIVE.length+' jobs';
  $('#jobList').innerHTML=L.map(j=>card(j)).join('')||`<div class="empty"><h3>No jobs match yet</h3><p class="mut">${F.saved?'Tap ♡ on any job to save it here.':'Try fewer filters, or check back tomorrow — new jobs are posted daily.'}</p><button class="btn b-g" onclick="document.getElementById('clearF').click()">Clear filters</button></div>`;
- const chips=[];if(F.q)chips.push(['q','“'+F.q+'”']);[['cat',F.cat],['loc',F.loc],['type',F.type],['lvl',F.lvl]].forEach(([k,set])=>set.forEach(v=>chips.push([k,v])));if(F.sal)chips.push(['sal',tk(F.sal)+'+']);if(F.saved)chips.push(['saved','Saved only']);
+ const chips=[];if(F.co)chips.push(['co',F.co]);if(F.q)chips.push(['q','“'+F.q+'”']);[['cat',F.cat],['loc',F.loc],['type',F.type],['lvl',F.lvl]].forEach(([k,set])=>set.forEach(v=>chips.push([k,v])));if(F.sal)chips.push(['sal',tk(F.sal)+'+']);if(F.saved)chips.push(['saved','Saved only']);
  $('#activeF').innerHTML=chips.map(([k,v])=>`<button data-k="${k}" data-v="${esc(v)}">${esc(v)} ✕</button>`).join('');
  $('#demoNote').textContent=ALL.some(j=>j.demo)?'Listings marked “Sample listing” show how jobs appear. Real employer posts appear here as they are published.':'';
  $('#savedCnt').textContent=saved.length;
 }
-$('#activeF').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;if(k==='q'){F.q='';$('#fq').value=''}else if(k==='sal'){F.sal=0;$('#fSal').value=0;$('#fSalV').textContent='Any'}else if(k==='saved')F.saved=false;else F[k].delete(v);syncChecks();render()};
+$('#activeF').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;if(k==='co'){F.co=''}else if(k==='q'){F.q='';$('#fq').value=''}else if(k==='sal'){F.sal=0;$('#fSal').value=0;$('#fSalV').textContent='Any'}else if(k==='saved')F.saved=false;else F[k].delete(v);syncChecks();render()};
 $('#jobList').onclick=e=>{const sv=e.target.closest('[data-save]');if(sv){e.stopPropagation();toggleSave(sv.dataset.save);return}const c=e.target.closest('.job');if(c)openJob(c.dataset.id)};
 $('#jobList').onkeydown=e=>{if(e.key==='Enter'&&e.target.classList.contains('job'))openJob(e.target.dataset.id)};
 function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store.set('saved',saved);render();toast(saved.includes(id)?'Saved — find it under Saved':'Removed from saved')}
@@ -686,13 +796,41 @@ dlg.onclick=e=>{const t=e.target;if(t===dlg||t.closest('[data-x]')){dlg.close();
  if(t.closest('[data-share]')){const url='https://jobbillboard.org/#job-'+cur.id,txt=cur.title+' at '+cur.company+' — apply on JobBillboard';if(navigator.share)navigator.share({title:txt,url}).catch(()=>{});else copy(txt+'\n'+url,'Job link copied')}};
 dlg.addEventListener('close',()=>{if(location.hash.startsWith('#job-'))setHash(viewNow==='home'?'':viewNow)});
 
+// ---------- now hiring / recruitment partners ----------
+function hiringData(){const m=new Map();
+ PARTNERS.forEach(p=>m.set(p.name,{...p,jobs:[]}));
+ LIVE.forEach(j=>{if(!m.has(j.company))m.set(j.company,{name:j.company,industry:j.category,location:j.location,jobs:[],demo:j.demo});m.get(j.company).jobs.push(j)});
+ return [...m.values()].filter(c=>c.jobs.length).sort((a,b)=>(PSET.has(b.name)-PSET.has(a.name))||b.jobs.length-a.jobs.length)}
+function renderHiring(){const all=hiringData(),q=$('#nhQ').value.trim().toLowerCase();
+ const L=all.filter(c=>!q||[c.name,c.industry,c.location,...c.jobs.map(j=>j.title)].join(' ').toLowerCase().includes(q));
+ const vac=all.reduce((a,c)=>a+c.jobs.reduce((x,j)=>x+(+j.vacancies||1),0),0);
+ $('#nhStats').innerHTML=[[all.length,'companies hiring'],[all.reduce((a,c)=>a+c.jobs.length,0),'open roles'],[vac,'vacancies']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
+ $('#nhCount').textContent=L.length+' companies · applying is always free';
+ $('#cos').innerHTML=L.map(c=>{const v=c.jobs.reduce((x,j)=>x+(+j.vacancies||1),0);return `<article class="co-card">
+  <div class="co-top"><div class="av" style="background:${avColor(c.name)}">${esc(initials(c.name)||'J')}</div><div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.industry||'')}${c.location?' · '+esc(c.location):''}${c.size?' · '+esc(c.size):''}</div></div></div>
+  <div class="badges">${PSET.has(c.name)?'<span class="pbadge">★ Talent Acquisition Partner</span>':''}${c.demo?'<span class="bdg d">Sample</span>':''}</div>
+  ${c.about?`<p class="mut sm" style="margin:0">${esc(c.about)}</p>`:''}
+  <div class="roles">${c.jobs.slice(0,3).map(j=>`<span>${esc(j.title)}</span>`).join('')}${c.jobs.length>3?`<span>+${c.jobs.length-3} more</span>`:''}</div>
+  <div class="co-foot"><b>${c.jobs.length} open role${c.jobs.length>1?'s':''} · ${v} vacanc${v>1?'ies':'y'}</b><button class="btn b-g" data-co="${esc(c.name)}" style="min-height:40px">See jobs</button></div></article>`}).join('')||'<div class="empty"><h3>No companies match</h3><p class="mut">Try another name or industry.</p></div>';
+ $('#nhDemo').textContent=all.some(c=>c.demo)?'Companies marked “Sample” show how partner companies appear. Real partners appear here as they join.':''}
+$('#nhQ').oninput=renderHiring;
+$('#cos').onclick=e=>{const b=e.target.closest('[data-co]');if(!b)return;F.co=b.dataset.co;F.saved=false;go('home',true);setHash('');render();$('#jobs').scrollIntoView()};
+fill2('#t_ind',INDUSTRIES);
+$('#tpForm').onsubmit=e=>{e.preventDefault();const v=id=>$('#t_'+id).value.trim();const bad=[];
+ if(!v('company'))bad.push('company name');if(!v('contact'))bad.push('contact person');if(!okBD(v('wa')))bad.push('WhatsApp number');if(!/^\S+@\S+\.\S+$/.test(v('email')))bad.push('company email');if(!v('roles'))bad.push('roles you need');
+ ['company','contact','wa','email','roles'].forEach(k=>$('#t_'+k).classList.toggle('err',bad.some(b=>b.startsWith({company:'company',contact:'contact',wa:'WhatsApp',email:'company email',roles:'roles'}[k]))));
+ if(bad.length){$('#tErr').textContent='Please check: '+bad.join(', ');return}$('#tErr').textContent='';
+ const msg=['*Recruitment & Selection Partner request — JobBillboard*','Company: '+v('company')+' ('+v('ind')+')','Contact: '+v('contact'),'WhatsApp: '+v('wa'),'Email: '+v('email'),'———','Roles needed:',v('roles'),'Total headcount: '+(v('size')||'-'),'Needed by: '+v('when'),'———','via jobbillboard.org/#now-hiring'].join('\n');
+ openUrl('https://wa.me/'+waNum(SITE_WA)+'?text='+encodeURIComponent(msg));toast('WhatsApp opened — tap Send to submit your request')};
+renderHiring();
+
 // ---------- routing ----------
 let viewNow='home';
 const setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){location.hash=h}};
 function go(v,noScroll){
  $('#links').classList.remove('open');
  if((v==='post'||v==='desk'||v==='pricing')&&!isEmp()){gateNext=v;v='gate'}
- const map={post:'#viewPost',desk:'#viewDesk',gate:'#viewGate',pricing:'#viewPost'};
+ const map={post:'#viewPost',desk:'#viewDesk',gate:'#viewGate',pricing:'#viewPost',hiring:'#viewHiring'};
  $('#viewHome').style.display=(v in map)?'none':'';
  $('#pricing').classList.toggle('hidden',!(isEmp()&&(v==='post'||v==='pricing')));
  $$('.view').forEach(x=>x.classList.toggle('on','#'+x.id===map[v]));
@@ -702,8 +840,8 @@ function go(v,noScroll){
  if(noScroll)return;
  if(v==='pricing')$('#pricing').scrollIntoView();else if(v==='saved')$('#jobs').scrollIntoView();else window.scrollTo(0,0);
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const v=a.dataset.go;go(v);setHash({post:'post-job',desk:'employer-desk',pricing:'employer-plans',saved:'saved-jobs'}[v]||'');if(v==='home'){F.saved=false;render()}});
-function route(){const h=location.hash.slice(1);if(h==='post-job')go('post');else if(h==='employer-desk')go('desk');else if(h==='employer-plans'||h==='pricing')go('pricing');else if(h==='saved-jobs')go('saved');else if(h.startsWith('job-')){go('home',true);openJob(h.slice(4))}else go('home',true)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const v=a.dataset.go;go(v);setHash({post:'post-job',desk:'employer-desk',pricing:'employer-plans',saved:'saved-jobs',hiring:'now-hiring'}[v]||'');if(v==='home'){F.saved=false;render()}});
+function route(){const h=location.hash.slice(1);if(h==='post-job')go('post');else if(h==='employer-desk')go('desk');else if(h==='employer-plans'||h==='pricing')go('pricing');else if(h==='saved-jobs')go('saved');else if(h==='now-hiring')go('hiring');else if(h.startsWith('job-')){go('home',true);openJob(h.slice(4))}else go('home',true)}
 window.addEventListener('hashchange',route);
 
 // ---------- employer area ----------
