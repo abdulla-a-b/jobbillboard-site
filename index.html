@@ -79,7 +79,10 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .new{font-style:normal;font-size:10px;font-weight:900;background:var(--r);color:#fff;border-radius:5px;padding:1px 6px}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}.dot.s{background:var(--g2)}.dot.e{background:#e0a400}
 .links a.aud-l.on{background:var(--gd)}
-.heart{font-size:17px}.heart .lbl{display:none;font-size:15px}@media(max-width:900px){.heart .lbl{display:inline}}
+.heart{font-size:17px}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1fa855;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 0 rgba(31,168,85,.6);animation:livep 1.8s infinite}
+@keyframes livep{70%{box-shadow:0 0 0 7px rgba(31,168,85,0)}100%{box-shadow:0 0 0 0 rgba(31,168,85,0)}}
+.links a.nh-l{display:inline-flex;align-items:center}.heart .lbl{display:none;font-size:15px}@media(max-width:900px){.heart .lbl{display:inline}}
 .sub{position:sticky;top:66px;z-index:25;border-bottom:1px solid var(--ln);background:var(--card)}
 .sub .wrap{display:flex;align-items:center;gap:6px;min-height:52px;overflow-x:auto;scrollbar-width:none}
 .sub .wrap::-webkit-scrollbar{display:none}
@@ -111,7 +114,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
      <p class="ddh">For job seekers · always free</p>
      <a href="#" data-go="home"><b>Find jobs</b><span>Search all open jobs by category, location, salary and career band</span></a>
      <a href="#career-ladder" data-go="ladder"><b>Career Ladder <i class="new">New</i></b><span>See your band and grade from MTO to CEO, and the jobs at each step</span></a>
-     <a href="#now-hiring" data-go="hiring"><b>Companies hiring</b><span>Partner companies and their open roles</span></a>
+     <a href="#now-hiring" data-go="hiring"><b><span class="livedot" aria-hidden="true"></span>Now Hiring</b><span>Organisations hiring through our talent acquisition service, and their open roles</span></a>
      <a href="#career-guide" data-go="career"><b>Career guide &amp; job alerts</b><span>CV, interview and salary tips; WhatsApp alerts</span></a>
      <a href="#saved-jobs" data-go="saved"><b>Saved jobs</b><span>Your shortlist, with closing-soon reminders</span></a>
     </div></div>
@@ -120,11 +123,11 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
      <p class="ddh">For employers &amp; recruiters</p>
      <a href="#post-job" data-go="post"><b>Post a job</b><span>Three steps with a live preview</span></a>
      <a href="#employer-desk" data-go="desk"><b>Employer desk</b><span>Applicant database for each job; export to Excel</span></a>
-     <a href="#now-hiring" data-go="partner"><b>Recruitment partner</b><span>We run your hiring from brief to day 90</span></a>
+     <a href="#now-hiring" data-go="partner"><b>Now Hiring · Talent acquisition</b><span>Get featured on Now Hiring; we run your hiring from brief to day 90</span></a>
      <a href="#career-ladder" data-go="ladder"><b>Career Ladder bands</b><span>Grade your roles from MTO to CEO</span></a>
      <a href="#people-guide" data-go="people"><b>People management guide</b><span>Hire, pay, develop and keep people well</span></a>
     </div></div>
-   <a href="#now-hiring" data-go="hiring">Companies hiring</a>
+   <a href="#now-hiring" data-go="hiring" class="nh-l"><span class="livedot" aria-hidden="true"></span>Now Hiring</a>
    <a href="#news" data-go="news">News</a>
    <a href="#saved-jobs" data-go="saved" class="heart" aria-label="Saved jobs">♥<span class="lbl"> Saved jobs</span><span class="cnt" id="savedCnt">0</span></a>
    <a class="btn b-r" href="#post-job" data-go="post" style="color:#fff">Post a job</a>
@@ -230,7 +233,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 <div class="wrap">
  <div class="doors" aria-label="Choose your path">
   <a class="door s" href="#career-guide" data-go="career"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>
-   <span><small>I'm looking for a job</small><h3>Job seekers</h3><p>Search jobs, follow companies hiring, get WhatsApp job alerts and use the free Career Guide.</p>
+   <span><small>I'm looking for a job</small><h3>Job seekers</h3><p>Search jobs, see who is Now Hiring, get WhatsApp job alerts and use the free Career Guide.</p>
    <ul><li>Find jobs</li><li>Job alerts</li><li>CV &amp; interview tips</li><li>Always free</li></ul></span><span class="go" aria-hidden="true">→</span></a>
   <a class="door e" href="#employers" data-go="employers"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
    <span><small>I'm hiring</small><h3>Employers</h3><p>Post a job, manage applicants, take us on as your recruitment partner and use the People Management Guide.</p>
@@ -704,14 +707,14 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
  @media(max-width:520px){.svc{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow li::after{display:none}.nh-stats b{font-size:24px}}
  </style>
  <div class="nh-head"><div class="wrap nh-grid">
-  <div><span class="live"><i></i> Now Hiring</span>
-   <h1>Companies hiring now — <span>through JobBillboard.</span></h1>
+  <div><span class="live"><i></i> Live openings · Talent Acquisition</span>
+   <h1>Now Hiring — <span>talent acquisition by JobBillboard.</span></h1>
    <p>Our Recruitment &amp; Selection Partners trust JobBillboard with their talent acquisition. See who is hiring, explore their open roles and apply free on WhatsApp or email.</p></div>
   <div class="nh-stats" id="nhStats"></div>
  </div></div>
 
  <div class="wrap band">
-  <div class="lhead"><div><h2>Now hiring</h2><div class="mut sm" id="nhCount"></div></div>
+  <div class="lhead"><div><h2>Organisations hiring now</h2><div class="mut sm" id="nhCount"></div></div>
    <input id="nhQ" type="search" placeholder="Search company or industry" aria-label="Search companies" style="min-height:44px;border:1.5px solid var(--ln);border-radius:10px;padding:0 12px;background:var(--card);flex:0 1 300px"></div>
   <div class="cos" id="cos"></div>
   <p class="hint" id="nhDemo" style="margin-top:12px"></p>
@@ -868,7 +871,7 @@ footer a:hover{color:#fff}
  <div class="wrap">
   <div class="fgrid2">
    <div><b style="font-size:20px">JobBillboard.org</b><p style="margin:0">Bangladesh's simple job board. Find work, post jobs and hire on WhatsApp.</p><p style="margin:10px 0 0">WhatsApp: <span id="ftWa"></span></p></div>
-   <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#now-hiring" data-go="hiring">Companies hiring</a><a href="#career-ladder" data-go="ladder">Career Ladder</a><a href="#career-guide" data-go="career">Career guide &amp; job alerts</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
+   <div><b>Job seekers</b><a href="#" data-go="home">Browse jobs</a><a href="#now-hiring" data-go="hiring">Now Hiring</a><a href="#career-ladder" data-go="ladder">Career Ladder</a><a href="#career-guide" data-go="career">Career guide &amp; job alerts</a><a href="#saved-jobs" data-go="saved">Saved jobs</a><a href="#faq">Safety tips</a></div>
    <div><b>Employers</b><a href="#employers" data-go="employers">Employer home</a><a href="#post-job" data-go="post">Post a job</a><a href="#now-hiring" data-go="partner">Recruitment partner</a><a href="#people-guide" data-go="people">People management guide</a><a href="#employer-desk" data-go="desk">Employer desk</a><a href="#employer-plans" data-go="pricing">Plans (employers)</a></div>
    <div><b>Categories</b><div id="ftCats"></div><a href="#news" data-go="news" style="margin-top:8px;font-weight:700">News &amp; announcements</a></div>
    <div><b>Industries</b><div id="ftInd"></div></div>
@@ -1182,7 +1185,7 @@ let viewNow='home';
 const setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){location.hash=h}};
 const HASH={ladder:'career-ladder',home:'',saved:'saved-jobs',post:'post-job',desk:'employer-desk',pricing:'employer-plans',hiring:'now-hiring',partner:'now-hiring',employers:'employers',career:'career-guide',people:'people-guide',news:'news'};
 const AUD={ladder:'seekers',home:'seekers',saved:'seekers',career:'seekers',hiring:'seekers',post:'employers',desk:'employers',pricing:'employers',gate:'employers',employers:'employers',people:'employers',partner:'employers',news:'seekers'};
-const SUB={seekers:[['home','Find jobs'],['ladder','Career Ladder'],['hiring','Companies hiring'],['career','Career guide & alerts'],['saved','Saved jobs'],['news','News']],
+const SUB={seekers:[['home','Find jobs'],['ladder','Career Ladder'],['hiring','Now Hiring'],['career','Career guide & alerts'],['saved','Saved jobs'],['news','News']],
  employers:[['employers','Employer home'],['post','Post a job'],['desk','Employer desk'],['partner','Recruitment partner'],['people','People guide'],['pricing','Plans & payment']]};
 let audNow='seekers';
 function drawSub(v){const a=AUD[v]||audNow;audNow=a;const el=$('#sub');el.className='sub '+a;
